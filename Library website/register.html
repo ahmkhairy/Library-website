@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 1 – Register | Active Library User</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body>
+
+
+<nav class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-blue-600">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center text-xl shadow">📚</div>
+        <div>
+          <div class="font-fredoka text-blue-700 leading-tight text-sm">Perpustakaan Awam Johor</div>
+          <div class="text-xs text-gray-500 font-semibold">Cawangan Taman Universiti</div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="register.html" class="nav-link">📝 Daftar</a>
+        <a href="book-donation.html" class="nav-link">♻️ Derma Buku</a>
+        <a href="catalog.html" class="nav-link">🔍 Katalog</a>
+        <a href="leaderboard.html" class="nav-link">🏆 Papan Mata</a>
+        <a href="games.html" class="nav-link">🎮 Permainan</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="leaderboard.html" class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5 hover:bg-amber-100 transition">
+          <span>⭐</span><span class="font-bold text-amber-700 text-sm nav-points">0</span><span class="text-xs text-amber-600 hidden sm:inline font-semibold">pts</span>
+        </a>
+        <button onclick="LibraryApp.toggleLang()" class="lang-btn text-xs font-black border-2 border-gray-200 rounded-xl px-2.5 py-1.5 hover:bg-gray-50 transition text-gray-600 flex-shrink-0">🇲🇾 BM</button>
+        <span id="nav-greet" class="hidden sm:block text-sm font-bold text-gray-600"></span>
+        <button id="mob-btn" class="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition">
+          <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mob-menu" class="hidden lg:hidden pb-3 border-t border-gray-100 pt-2">
+      <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+      <a href="register.html" class="mobile-nav-link">📝 Daftar</a>
+      <a href="book-donation.html" class="mobile-nav-link">♻️ Derma Buku</a>
+      <a href="catalog.html" class="mobile-nav-link">🔍 Katalog</a>
+      <a href="leaderboard.html" class="mobile-nav-link">🏆 Papan Mata</a>
+      <a href="games.html" class="mobile-nav-link">🎮 Permainan</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="page-header" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6,#60a5fa);">
+  <div class="relative z-10 max-w-3xl mx-auto text-center text-white">
+    <span class="inline-block bg-white/20 border border-white/30 text-xs font-black px-3 py-1 rounded-full mb-4 backdrop-blur-sm uppercase tracking-widest" data-en="Module 1" data-ms="Modul 1">Module 1</span>
+    <div class="text-5xl mb-3">📝</div>
+    <h1 class="text-4xl font-fredoka mb-2" data-en="User Registration" data-ms="Pendaftaran Pengguna">User Registration</h1>
+    <p class="text-white/80 font-semibold text-sm" data-en="Create your account and earn <span class='font-black text-yellow-300'>+50 points</span> instantly!" data-ms="Cipta akaun anda dan kumpul <span class='font-black text-yellow-300'>+50 mata</span> sekarang!">Create your account and earn <span class="font-black text-yellow-300">+50 points</span> instantly!</p>
+  </div>
+</div>
+
+
+<div class="max-w-2xl mx-auto px-4 py-10">
+
+  <!-- Success State (hidden by default) -->
+  <div id="success-card" class="hidden card p-10 text-center bounce-in">
+    <div class="text-7xl mb-4">🎉</div>
+    <h2 class="text-3xl font-fredoka text-gray-800 mb-2">Welcome to the Family!</h2>
+    <p class="text-gray-500 font-semibold mb-6" id="success-msg">You have successfully registered.</p>
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-6 inline-block">
+      <div class="text-xs font-black text-amber-600 uppercase tracking-widest mb-1">Points Earned</div>
+      <div class="font-fredoka text-5xl text-amber-600">+50 ⭐</div>
+    </div>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="book-donation.html" class="btn btn-green">♻️ Donate a Book</a>
+      <a href="leaderboard.html" class="btn btn-primary">🏆 See Leaderboard</a>
+    </div>
+  </div>
+
+  
+  <div id="form-card" class="card p-6 sm:p-8">
+
+    
+    <div id="already-registered" class="hidden mb-6 bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-start gap-3">
+      <span class="text-2xl">ℹ️</span>
+      <div>
+        <div class="font-bold text-blue-800 text-sm">Already Registered!</div>
+        <div class="text-sm text-blue-600 font-semibold" id="already-msg">You can update your profile below.</div>
+      </div>
+    </div>
+
+    
+    <div class="flex gap-2 p-1 bg-gray-100 rounded-2xl mb-8">
+      <button onclick="switchType('child')" id="btn-child" class="tab-btn flex-1 active" data-en="👦 I'm a Child" data-ms="👦 Saya Kanak-kanak">👦 I'm a Child</button>
+      <button onclick="switchType('parent')" id="btn-parent" class="tab-btn flex-1" data-en="👨‍👩‍👧 I'm a Parent" data-ms="👨‍👩‍👧 Saya Ibu Bapa">👨‍👩‍👧 I'm a Parent</button>
+    </div>
+
+    
+    <form id="child-form" onsubmit="handleSubmit(event, 'child')">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-0">
+
+        <div class="form-group sm:col-span-2">
+          <label class="form-label">Full Name (as per MyKid) *</label>
+          <input type="text" id="c-name" class="form-input" placeholder="e.g. Ahmad Faris bin Abdullah" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">MyKid Number *</label>
+          <input type="text" id="c-mykid" class="form-input" placeholder="e.g. 120501-01-0001" maxlength="14" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Age *</label>
+          <select id="c-age" class="form-input" required>
+            <option value="">Select age...</option>
+            <option>6</option><option>7</option><option>8</option><option>9</option>
+            <option>10</option><option>11</option><option>12</option><option>13</option>
+            <option>14</option><option>15</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">School Name *</label>
+          <input type="text" id="c-school" class="form-input" placeholder="e.g. SK Taman Universiti" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Grade / Class *</label>
+          <input type="text" id="c-grade" class="form-input" placeholder="e.g. 4 Amanah" required />
+        </div>
+
+        <div class="form-group sm:col-span-2">
+          <label class="form-label">Favourite Book Category</label>
+          <select id="c-category" class="form-input">
+            <option value="">Select a category...</option>
+            <option>Adventure & Action</option>
+            <option>Animals & Nature</option>
+            <option>Comics & Manga</option>
+            <option>Fairy Tales & Fantasy</option>
+            <option>Science & Technology</option>
+            <option>History & Geography</option>
+            <option>Religion & Values</option>
+            <option>Arts & Crafts</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Parent / Guardian Name *</label>
+          <input type="text" id="c-parent-name" class="form-input" placeholder="Full name" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Parent Phone Number *</label>
+          <input type="tel" id="c-parent-phone" class="form-input" placeholder="e.g. 012-3456789" required />
+        </div>
+
+      </div>
+
+      
+      <div class="form-group">
+        <label class="form-label">Choose Your Avatar</label>
+        <div class="flex flex-wrap gap-3 mt-2">
+          <div class="avatar-opt selected" data-avatar="😊" onclick="selectAvatar(this)">😊</div>
+          <div class="avatar-opt" data-avatar="👦" onclick="selectAvatar(this)">👦</div>
+          <div class="avatar-opt" data-avatar="👧" onclick="selectAvatar(this)">👧</div>
+          <div class="avatar-opt" data-avatar="🦸" onclick="selectAvatar(this)">🦸</div>
+          <div class="avatar-opt" data-avatar="🧙" onclick="selectAvatar(this)">🧙</div>
+          <div class="avatar-opt" data-avatar="🐉" onclick="selectAvatar(this)">🐉</div>
+          <div class="avatar-opt" data-avatar="🦊" onclick="selectAvatar(this)">🦊</div>
+          <div class="avatar-opt" data-avatar="🦁" onclick="selectAvatar(this)">🦁</div>
+          <div class="avatar-opt" data-avatar="🐼" onclick="selectAvatar(this)">🐼</div>
+          <div class="avatar-opt" data-avatar="🦋" onclick="selectAvatar(this)">🦋</div>
+        </div>
+        <input type="hidden" id="c-avatar" value="😊" />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-full btn-lg mt-2" data-en="📝 Register &amp; Earn 50 Points!" data-ms="📝 Daftar &amp; Kumpul 50 Mata!">
+        📝 Register &amp; Earn 50 Points!
+      </button>
+    </form>
+
+    
+    <form id="parent-form" class="hidden" onsubmit="handleSubmit(event, 'parent')">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-0">
+
+        <div class="form-group sm:col-span-2">
+          <label class="form-label">Full Name (as per IC) *</label>
+          <input type="text" id="p-name" class="form-input" placeholder="e.g. Siti Aminah binti Mohamad" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">IC Number *</label>
+          <input type="text" id="p-ic" class="form-input" placeholder="e.g. 850901-01-5678" maxlength="14" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" id="p-phone" class="form-input" placeholder="e.g. 012-3456789" required />
+        </div>
+
+        <div class="form-group sm:col-span-2">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="p-email" class="form-input" placeholder="e.g. parent@email.com" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Number of Children *</label>
+          <select id="p-children" class="form-input" required>
+            <option value="">Select...</option>
+            <option>1</option><option>2</option><option>3</option>
+            <option>4</option><option>5</option><option>6+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Existing Library Card No.</label>
+          <input type="text" id="p-card" class="form-input" placeholder="Leave blank if new" />
+        </div>
+
+      </div>
+
+      
+      <div class="form-group">
+        <label class="form-label">Choose Your Avatar</label>
+        <div class="flex flex-wrap gap-3 mt-2">
+          <div class="avatar-opt selected" data-avatar="😊" onclick="selectAvatar(this)">😊</div>
+          <div class="avatar-opt" data-avatar="👨" onclick="selectAvatar(this)">👨</div>
+          <div class="avatar-opt" data-avatar="👩" onclick="selectAvatar(this)">👩</div>
+          <div class="avatar-opt" data-avatar="👨‍💼" onclick="selectAvatar(this)">👨‍💼</div>
+          <div class="avatar-opt" data-avatar="👩‍💼" onclick="selectAvatar(this)">👩‍💼</div>
+          <div class="avatar-opt" data-avatar="🧑‍🏫" onclick="selectAvatar(this)">🧑‍🏫</div>
+          <div class="avatar-opt" data-avatar="🏃" onclick="selectAvatar(this)">🏃</div>
+          <div class="avatar-opt" data-avatar="🧑‍🍳" onclick="selectAvatar(this)">🧑‍🍳</div>
+        </div>
+        <input type="hidden" id="p-avatar" value="😊" />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-full btn-lg mt-2" data-en="📝 Register &amp; Earn 50 Points!" data-ms="📝 Daftar &amp; Kumpul 50 Mata!">
+        📝 Register &amp; Earn 50 Points!
+      </button>
+    </form>
+
+    <p class="text-center text-xs text-gray-400 font-semibold mt-4">
+      Your data is kept private and used only for the Active Library User programme.
+    </p>
+  </div>
+
+  <!-- Info cards below form -->
+  <div class="grid grid-cols-3 gap-3 mt-6">
+    <div class="card p-4 text-center">
+      <div class="text-2xl mb-1">⭐</div>
+      <div class="font-fredoka text-blue-600 text-lg">+50</div>
+      <div class="text-xs font-bold text-gray-500">Welcome Points</div>
+    </div>
+    <div class="card p-4 text-center">
+      <div class="text-2xl mb-1">🌟</div>
+      <div class="font-fredoka text-purple-600 text-lg">New Member</div>
+      <div class="text-xs font-bold text-gray-500">First Badge</div>
+    </div>
+    <div class="card p-4 text-center">
+      <div class="text-2xl mb-1">🎮</div>
+      <div class="font-fredoka text-pink-600 text-lg">Games</div>
+      <div class="text-xs font-bold text-gray-500">Start Unlocking</div>
+    </div>
+  </div>
+</div>
+
+
+<footer style="background:#0f172a;" class="text-white mt-8">
+  <div class="max-w-6xl mx-auto px-6 py-8 text-center">
+    <p class="text-sm text-gray-400 font-semibold">© 2025 Perpustakaan Awam Johor – Active Library User Programme</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  let selectedType = 'child';
+
+  function switchType(type) {
+    selectedType = type;
+    document.getElementById('child-form').classList.toggle('hidden', type !== 'child');
+    document.getElementById('parent-form').classList.toggle('hidden', type !== 'parent');
+    document.getElementById('btn-child').classList.toggle('active', type === 'child');
+    document.getElementById('btn-parent').classList.toggle('active', type === 'parent');
+  }
+
+  function selectAvatar(el) {
+    el.closest('div.flex').querySelectorAll('.avatar-opt').forEach(a => a.classList.remove('selected'));
+    el.classList.add('selected');
+    const hiddenInput = el.closest('form').querySelector('input[type=hidden]');
+    if (hiddenInput) hiddenInput.value = el.dataset.avatar;
+  }
+
+  function handleSubmit(e, type) {
+    e.preventDefault();
+    let user;
+    if (type === 'child') {
+      user = {
+        type: 'child',
+        name: document.getElementById('c-name').value,
+        mykid: document.getElementById('c-mykid').value,
+        age: document.getElementById('c-age').value,
+        school: document.getElementById('c-school').value,
+        grade: document.getElementById('c-grade').value,
+        category: document.getElementById('c-category').value,
+        parentName: document.getElementById('c-parent-name').value,
+        parentPhone: document.getElementById('c-parent-phone').value,
+        avatar: document.getElementById('c-avatar').value,
+      };
+    } else {
+      user = {
+        type: 'parent',
+        name: document.getElementById('p-name').value,
+        ic: document.getElementById('p-ic').value,
+        phone: document.getElementById('p-phone').value,
+        email: document.getElementById('p-email').value,
+        children: document.getElementById('p-children').value,
+        avatar: document.getElementById('p-avatar').value,
+      };
+    }
+
+    const isNew = !LibraryApp.getUser();
+    LibraryApp.setUser(user);
+    if (isNew) LibraryApp.addPoints(50, 'Welcome! Registration complete');
+    LibraryApp.addBadge({ id: 'new_member', name: 'New Member', icon: '🌟', color: 'blue', desc: 'Joined the library family' });
+    LibraryApp.logActivity({ type: 'registration', name: user.name });
+
+    document.getElementById('form-card').classList.add('hidden');
+    document.getElementById('success-card').classList.remove('hidden');
+    document.getElementById('success-msg').textContent = `Welcome, ${user.name}! Your account is ready.`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Check if already registered
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = LibraryApp.getUser();
+    if (user) {
+      const el = document.getElementById('already-registered');
+      el.classList.remove('hidden');
+      document.getElementById('already-msg').textContent = `Welcome back, ${user.name}! Update your details below.`;
+    }
+  });
+</script>
+</body>
+</html>

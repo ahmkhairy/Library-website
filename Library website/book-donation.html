@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 2 – Book Donation & Reuse | Active Library User</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body>
+
+
+<nav class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-green-600">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center text-xl shadow">📚</div>
+        <div>
+          <div class="font-fredoka text-blue-700 leading-tight text-sm">Perpustakaan Awam Johor</div>
+          <div class="text-xs text-gray-500 font-semibold">Cawangan Taman Universiti</div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="register.html" class="nav-link">📝 Daftar</a>
+        <a href="book-donation.html" class="nav-link">♻️ Derma Buku</a>
+        <a href="catalog.html" class="nav-link">🔍 Katalog</a>
+        <a href="leaderboard.html" class="nav-link">🏆 Papan Mata</a>
+        <a href="games.html" class="nav-link">🎮 Permainan</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="leaderboard.html" class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5 hover:bg-amber-100 transition">
+          <span>⭐</span><span class="font-bold text-amber-700 text-sm nav-points">0</span><span class="text-xs text-amber-600 hidden sm:inline font-semibold">pts</span>
+        </a>
+        <button onclick="LibraryApp.toggleLang()" class="lang-btn text-xs font-black border-2 border-gray-200 rounded-xl px-2.5 py-1.5 hover:bg-gray-50 transition text-gray-600 flex-shrink-0">🇲🇾 BM</button>
+        <span id="nav-greet" class="hidden sm:block text-sm font-bold text-gray-600"></span>
+        <button id="mob-btn" class="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition">
+          <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mob-menu" class="hidden lg:hidden pb-3 border-t border-gray-100 pt-2">
+      <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+      <a href="register.html" class="mobile-nav-link">📝 Daftar</a>
+      <a href="book-donation.html" class="mobile-nav-link">♻️ Derma Buku</a>
+      <a href="catalog.html" class="mobile-nav-link">🔍 Katalog</a>
+      <a href="leaderboard.html" class="mobile-nav-link">🏆 Papan Mata</a>
+      <a href="games.html" class="mobile-nav-link">🎮 Permainan</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="page-header" style="background:linear-gradient(135deg,#15803d,#16a34a,#22c55e);">
+  <div class="relative z-10 max-w-3xl mx-auto text-center text-white">
+    <span class="inline-block bg-white/20 border border-white/30 text-xs font-black px-3 py-1 rounded-full mb-4 backdrop-blur-sm uppercase tracking-widest" data-en="Module 2 – Sustainability" data-ms="Modul 2 – Kelestarian">Module 2 – Kelestarian</span>
+    <div class="text-5xl mb-3">♻️</div>
+    <h1 class="text-4xl font-fredoka mb-2" data-en="Book Donation &amp; Reuse" data-ms="Derma &amp; Guna Semula Buku">Book Donation &amp; Reuse</h1>
+    <p class="text-white/80 font-semibold text-sm max-w-lg mx-auto">Share books you've read, take books others have shared. Reduce waste, extend knowledge, protect our planet!</p>
+    <!-- Impact bar -->
+    <div class="flex flex-wrap gap-4 justify-center mt-6">
+      <div class="bg-white/15 border border-white/30 rounded-xl px-4 py-2 backdrop-blur-sm">
+        <div class="font-fredoka text-2xl text-yellow-300" id="counter-books">640</div>
+        <div class="text-xs font-bold opacity-80">Books Shared</div>
+      </div>
+      <div class="bg-white/15 border border-white/30 rounded-xl px-4 py-2 backdrop-blur-sm">
+        <div class="font-fredoka text-2xl text-yellow-300">768 kg</div>
+        <div class="text-xs font-bold opacity-80">CO₂ Saved</div>
+      </div>
+      <div class="bg-white/15 border border-white/30 rounded-xl px-4 py-2 backdrop-blur-sm">
+        <div class="font-fredoka text-2xl text-yellow-300">+30 pts</div>
+        <div class="text-xs font-bold opacity-80">Per Donation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="max-w-5xl mx-auto px-4 py-10">
+
+  <!-- Sustainability message -->
+  <div class="card p-6 mb-8 flex items-start gap-4 border-l-4 border-green-500" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);">
+    <span class="text-4xl flex-shrink-0">🌱</span>
+    <div>
+      <h3 class="font-fredoka text-xl text-green-800 mb-1">Why Donate &amp; Reuse?</h3>
+      <p class="text-sm text-green-700 font-semibold leading-relaxed">
+        Every book that gets a second home avoids ending up in landfill. Manufacturing a single book produces about 1.2 kg of CO₂.
+        By sharing books within our community, we extend their life, save resources, and make reading accessible to everyone —
+        especially those who cannot afford new books. Your small act creates a big positive impact!
+      </p>
+    </div>
+  </div>
+
+  <!-- Tab buttons -->
+  <div class="flex gap-2 p-1 bg-gray-100 rounded-2xl mb-8 max-w-md">
+    <button onclick="showTab('donate')" id="tab-donate" class="tab-btn flex-1 active" data-en="📥 Donate a Book" data-ms="📥 Derma Buku">📥 Donate a Book</button>
+    <button onclick="showTab('take')" id="tab-take" class="tab-btn flex-1" data-en="📤 Take a Book" data-ms="📤 Ambil Buku">📤 Take a Book</button>
+  </div>
+
+  
+  <div id="donate-section">
+
+    <!-- Steps -->
+    <div class="grid grid-cols-3 gap-4 mb-8">
+      <div class="card p-4 text-center">
+        <div class="w-10 h-10 rounded-full bg-green-100 text-green-700 font-fredoka text-lg flex items-center justify-center mx-auto mb-2">1</div>
+        <div class="text-sm font-bold text-gray-700">Fill in the form</div>
+        <div class="text-xs text-gray-400 font-semibold mt-1">Tell us about your book</div>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="w-10 h-10 rounded-full bg-green-100 text-green-700 font-fredoka text-lg flex items-center justify-center mx-auto mb-2">2</div>
+        <div class="text-sm font-bold text-gray-700">Bring to library</div>
+        <div class="text-xs text-gray-400 font-semibold mt-1">Drop off at the front counter</div>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="w-10 h-10 rounded-full bg-green-100 text-green-700 font-fredoka text-lg flex items-center justify-center mx-auto mb-2">3</div>
+        <div class="text-sm font-bold text-gray-700">Earn 30 points!</div>
+        <div class="text-xs text-gray-400 font-semibold mt-1">Points added instantly</div>
+      </div>
+    </div>
+
+    <!-- Donation form -->
+    <div class="card p-6 sm:p-8">
+      <h3 class="font-fredoka text-2xl text-gray-800 mb-6" data-en="📚 Book Donation Form" data-ms="📚 Borang Derma Buku">📚 Book Donation Form</h3>
+
+      <!-- Donate success -->
+      <div id="donate-success" class="hidden mb-6 bg-green-50 border border-green-200 rounded-2xl p-5 text-center bounce-in">
+        <div class="text-4xl mb-2">🎉</div>
+        <div class="font-fredoka text-xl text-green-700 mb-1">Thank You for Donating!</div>
+        <div class="text-sm text-green-600 font-semibold">Bring the book to the library counter. You've earned <strong>+30 points</strong>!</div>
+      </div>
+
+      <form id="donate-form" onsubmit="handleDonate(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-0">
+
+          <div class="form-group sm:col-span-2">
+            <label class="form-label">Book Title *</label>
+            <input type="text" id="d-title" class="form-input" placeholder="e.g. The Magic of Reading" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Author</label>
+            <input type="text" id="d-author" class="form-input" placeholder="Author name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Language *</label>
+            <select id="d-lang" class="form-input" required>
+              <option value="">Select...</option>
+              <option>Bahasa Melayu</option>
+              <option>English</option>
+              <option>Mandarin</option>
+              <option>Tamil</option>
+              <option>Arabic</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category *</label>
+            <select id="d-cat" class="form-input" required>
+              <option value="">Select...</option>
+              <option>Children's Stories</option>
+              <option>Education / Textbook</option>
+              <option>Science & Technology</option>
+              <option>Religion & Values</option>
+              <option>Comics / Manga</option>
+              <option>Reference</option>
+              <option>General / Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Book Condition *</label>
+            <select id="d-condition" class="form-input" required>
+              <option value="">Select...</option>
+              <option value="excellent">⭐⭐⭐ Excellent – Like New</option>
+              <option value="good">⭐⭐ Good – Minor Wear</option>
+              <option value="fair">⭐ Fair – Still Readable</option>
+            </select>
+          </div>
+
+          <div class="form-group sm:col-span-2">
+            <label class="form-label">Your Name *</label>
+            <input type="text" id="d-donor" class="form-input" placeholder="Donor's full name" required />
+          </div>
+
+          <div class="form-group sm:col-span-2">
+            <label class="form-label">A message to the next reader (optional)</label>
+            <textarea id="d-message" class="form-input" rows="2" placeholder="e.g. Hope you enjoy this book as much as I did! 📖" style="resize:none;"></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-green w-full btn-lg mt-2" data-en="🌿 Submit Donation &amp; Earn 30 Points" data-ms="🌿 Hantar Derma &amp; Kumpul 30 Mata">
+          🌿 Submit Donation &amp; Earn 30 Points
+        </button>
+      </form>
+    </div>
+  </div>
+
+  
+  <div id="take-section" class="hidden">
+
+    <div class="mb-6 bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-center gap-3">
+      <span class="text-2xl">💡</span>
+      <p class="text-sm text-blue-700 font-semibold">Browse books donated by fellow community members. Take what you need, return it or pass it on when you're done!</p>
+    </div>
+
+    <!-- Available books grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="books-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="user-donated" class="mt-8"></div>
+  </div>
+
+</div>
+
+
+<footer style="background:#0f172a;" class="text-white mt-4">
+  <div class="max-w-6xl mx-auto px-6 py-8 text-center">
+    <p class="text-sm text-gray-400 font-semibold">© 2025 Perpustakaan Awam Johor – Active Library User Programme</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+
+  const SAMPLE_BOOKS = [
+    { title: 'Kisah Si Kancil', author: 'Faridah Hanim', cat: 'Children\'s Stories', lang: 'Bahasa Melayu', condition: 'excellent', cover: '📗', donor: 'Nur Aisyah', msg: 'Sangat seronok! Harap kamu suka.' },
+    { title: 'The Adventures of Tintin', author: 'Hergé', cat: 'Comics / Manga', lang: 'English', condition: 'good', cover: '📘', donor: 'Ahmad Faris', msg: 'Best series ever!' },
+    { title: 'Ensiklopedia Sains Kecil', author: 'Dr. Rahman', cat: 'Science & Technology', lang: 'Bahasa Melayu', condition: 'good', cover: '📙', donor: 'Sofia Amira', msg: '' },
+    { title: 'Cikgu Saya Hebat!', author: 'Asmaa Mukhtar', cat: 'Children\'s Stories', lang: 'Bahasa Melayu', condition: 'excellent', cover: '📗', donor: 'Nurul Hana', msg: 'Buku ni buat saya sayang cikgu!' },
+    { title: 'My First Science Book', author: 'Karen Wenk', cat: 'Science & Technology', lang: 'English', condition: 'fair', cover: '📕', donor: 'Haziq Arif', msg: 'Good for Standard 3 onwards.' },
+    { title: 'Doraemon Vol. 10', author: 'Fujiko F. Fujio', cat: 'Comics / Manga', lang: 'Bahasa Melayu', condition: 'good', cover: '📘', donor: 'Ibrahim Yusuf', msg: 'Satu daripada koleksi saya! Enjoy!' },
+    { title: 'Quran Stories for Kids', author: 'Various', cat: 'Religion & Values', lang: 'English', condition: 'excellent', cover: '📗', donor: 'Fatimah Zahra', msg: 'Beautiful illustrations for children.' },
+    { title: 'Geografi Malaysia', author: 'Pn. Zainab', cat: 'Education / Textbook', lang: 'Bahasa Melayu', condition: 'good', cover: '📙', donor: 'Amir Zaidi', msg: 'Masih berguna untuk form 1 dan 2.' },
+    { title: 'Harry Potter & the Sorcerer\'s Stone', author: 'J.K. Rowling', cat: 'Children\'s Stories', lang: 'English', condition: 'good', cover: '📕', donor: 'Irdina Syahira', msg: 'My favourite book of all time!' },
+  ];
+
+  const conditionLabel = { excellent: { text: 'Excellent', color: 'bg-green-100 text-green-700' }, good: { text: 'Good', color: 'bg-blue-100 text-blue-700' }, fair: { text: 'Fair', color: 'bg-amber-100 text-amber-700' } };
+
+  function renderBooks() {
+    const donated = LibraryApp.getDonatedBooks();
+    const allBooks = [...SAMPLE_BOOKS, ...donated.map(b => ({ ...b, cover: '📖', donor: 'You', condition: b.condition || 'good' }))];
+    const grid = document.getElementById('books-grid');
+    grid.innerHTML = allBooks.map((b, i) => `
+      <div class="card p-4 flex flex-col gap-3">
+        <div class="flex items-start gap-3">
+          <div class="book-cover w-14 h-20 text-3xl flex-shrink-0" style="background:${['#eff6ff','#f0fdf4','#fff7ed','#fdf4ff','#fefce8'][i%5]};">${b.cover}</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-gray-800 text-sm leading-tight">${b.title}</div>
+            <div class="text-xs text-gray-500 font-semibold mt-0.5">${b.author || 'Unknown'}</div>
+            <div class="flex flex-wrap gap-1 mt-2">
+              <span class="dewey-badge bg-indigo-100 text-indigo-700">${b.cat}</span>
+              <span class="dewey-badge bg-gray-100 text-gray-600">${b.lang}</span>
+              <span class="dewey-badge ${(conditionLabel[b.condition] || conditionLabel.good).color}">${(conditionLabel[b.condition] || conditionLabel.good).text}</span>
+            </div>
+          </div>
+        </div>
+        ${b.msg ? `<p class="text-xs text-gray-400 italic font-semibold border-l-2 border-gray-200 pl-2">"${b.msg}"</p>` : ''}
+        <div class="text-xs text-gray-400 font-semibold">Donated by: <strong>${b.donor}</strong></div>
+        <button onclick="takeBook(${i})" class="btn btn-green btn-sm w-full">📚 Take This Book</button>
+      </div>
+    `).join('');
+  }
+
+  function takeBook(i) {
+    LibraryApp.addPoints(10, 'Took a donated book');
+    LibraryApp.logActivity({ type: 'take', book: i });
+    const btn = event.currentTarget;
+    btn.textContent = '✅ Reserved!';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+  }
+
+  function showTab(tab) {
+    document.getElementById('donate-section').classList.toggle('hidden', tab !== 'donate');
+    document.getElementById('take-section').classList.toggle('hidden', tab !== 'take');
+    document.getElementById('tab-donate').classList.toggle('active', tab === 'donate');
+    document.getElementById('tab-take').classList.toggle('active', tab === 'take');
+    if (tab === 'take') renderBooks();
+  }
+
+  function handleDonate(e) {
+    e.preventDefault();
+    const book = {
+      title: document.getElementById('d-title').value,
+      author: document.getElementById('d-author').value,
+      lang: document.getElementById('d-lang').value,
+      cat: document.getElementById('d-cat').value,
+      condition: document.getElementById('d-condition').value,
+      donor: document.getElementById('d-donor').value || (LibraryApp.getUser()?.name || 'Anonymous'),
+      msg: document.getElementById('d-message').value,
+    };
+    LibraryApp.addDonatedBook(book);
+    LibraryApp.addPoints(30, `Donated: "${book.title}"`);
+    LibraryApp.logActivity({ type: 'donation', book: book.title });
+    LibraryApp.checkBadges();
+    LibraryApp.addBadge({ id: 'eco_friend', name: 'Eco Friend', icon: '🌿', color: 'green', desc: 'Donated your first book' });
+
+    // Animate counter
+    const counter = document.getElementById('counter-books');
+    counter.textContent = parseInt(counter.textContent) + 1;
+
+    document.getElementById('donate-success').classList.remove('hidden');
+    document.getElementById('donate-form').reset();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

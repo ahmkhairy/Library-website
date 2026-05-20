@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Active Library User | Perpustakaan Awam Johor – Taman Universiti</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body>
+
+<nav class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-blue-600">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center text-xl shadow">📚</div>
+        <div>
+          <div class="font-fredoka text-blue-700 leading-tight text-sm">Perpustakaan Awam Johor</div>
+          <div class="text-xs text-gray-500 font-semibold">Cawangan Taman Universiti</div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="register.html" class="nav-link">📝 Daftar</a>
+        <a href="book-donation.html" class="nav-link">♻️ Derma Buku</a>
+        <a href="catalog.html" class="nav-link">🔍 Katalog</a>
+        <a href="leaderboard.html" class="nav-link">🏆 Papan Mata</a>
+        <a href="games.html" class="nav-link">🎮 Permainan</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="leaderboard.html" class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5 hover:bg-amber-100 transition">
+          <span>⭐</span>
+          <span class="font-bold text-amber-700 text-sm nav-points">0</span>
+          <span class="text-xs text-amber-600 hidden sm:inline font-semibold">pts</span>
+        </a>
+        <button onclick="LibraryApp.toggleLang()" class="lang-btn text-xs font-black border-2 border-gray-200 rounded-xl px-2.5 py-1.5 hover:bg-gray-50 transition text-gray-600 flex-shrink-0">🇲🇾 BM</button>
+        <span id="nav-greet" class="hidden sm:block text-sm font-bold text-gray-600"></span>
+        <button id="mob-btn" class="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition">
+          <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mob-menu" class="hidden lg:hidden pb-3 border-t border-gray-100 pt-2">
+      <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+      <a href="register.html" class="mobile-nav-link">📝 Daftar</a>
+      <a href="book-donation.html" class="mobile-nav-link">♻️ Derma Buku</a>
+      <a href="catalog.html" class="mobile-nav-link">🔍 Katalog</a>
+      <a href="leaderboard.html" class="mobile-nav-link">🏆 Papan Mata</a>
+      <a href="games.html" class="mobile-nav-link">🎮 Permainan</a>
+    </div>
+  </div>
+</nav>
+
+<section class="relative overflow-hidden" style="background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 50%,#7c3aed 100%); min-height:520px;">
+  <!-- Floating book emojis (decorative) -->
+  <span class="absolute top-16 left-[8%] text-5xl float opacity-30">📖</span>
+  <span class="absolute top-8  left-[20%] text-3xl float float-delay-1 opacity-20">📗</span>
+  <span class="absolute top-24 right-[12%] text-4xl float float-delay-2 opacity-30">📘</span>
+  <span class="absolute bottom-16 right-[22%] text-3xl float float-delay-3 opacity-20">📕</span>
+  <span class="absolute top-32 left-[45%] text-2xl float float-delay-1 opacity-15">🌟</span>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-6 pt-16 pb-20 text-center text-white">
+    <!-- Badge -->
+    <span class="inline-block bg-white/20 border border-white/30 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-6 backdrop-blur-sm" data-en="🌿 Sustainable · Gamified · Fun to Learn" data-ms="🌿 Lestari · Gamifikasi · Seronok Belajar">
+      🌿 Sustainable · Gamified · Fun to Learn
+    </span>
+
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-fredoka mb-4 leading-tight drop-shadow-lg">
+      Selamat Datang ke<br/>
+      <span class="text-yellow-300">Perpustakaan Awam</span><br/>
+      Cawangan Taman Universiti
+    </h1>
+    <p class="text-white/85 text-lg sm:text-xl font-semibold mb-10 max-w-2xl mx-auto">
+      Read · Donate · Organise · Earn Points · Play &amp; Win!<br/>
+      <span class="text-sm opacity-75">Join our Active Library User programme for children &amp; parents.</span>
+    </p>
+
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a href="register.html" class="btn btn-lg" style="background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;box-shadow:0 6px 20px rgba(249,115,22,.4);" data-en="🚀 Join Now – It's Free!" data-ms="🚀 Sertai Sekarang – Percuma!">
+        🚀 Join Now – It's Free!
+      </a>
+      <a href="catalog.html" class="btn btn-lg" style="background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.4);backdrop-filter:blur(4px);" data-en="🔍 Browse Books" data-ms="🔍 Layari Buku">
+        🔍 Browse Books
+      </a>
+    </div>
+  </div>
+
+  <!-- Wave divider -->
+  <div class="absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 64L1440 64L1440 32C1200 0 900 64 720 32C540 0 240 64 0 32L0 64Z" fill="#f8faff"/>
+    </svg>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 -mt-2 mb-8">
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+    <div class="card p-5 text-center">
+      <div class="text-3xl font-fredoka text-blue-600">2,450+</div>
+      <div class="text-xs font-bold text-gray-500 mt-1" data-en="Books Available" data-ms="Buku Tersedia">Books Available</div>
+    </div>
+    <div class="card p-5 text-center">
+      <div class="text-3xl font-fredoka text-green-600">380+</div>
+      <div class="text-xs font-bold text-gray-500 mt-1" data-en="Active Members" data-ms="Ahli Aktif">Active Members</div>
+    </div>
+    <div class="card p-5 text-center">
+      <div class="text-3xl font-fredoka text-amber-600">12,800+</div>
+      <div class="text-xs font-bold text-gray-500 mt-1" data-en="Points Given" data-ms="Mata Diberikan">Points Given</div>
+    </div>
+    <div class="card p-5 text-center">
+      <div class="text-3xl font-fredoka text-purple-600">640+</div>
+      <div class="text-xs font-bold text-gray-500 mt-1" data-en="Books Recycled" data-ms="Buku Dikitar">Books Recycled</div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="text-center mb-10">
+    <span class="bg-blue-100 text-blue-700 text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest" data-en="Our Modules" data-ms="Modul Kami">Our Modules</span>
+    <h2 class="text-4xl font-fredoka text-gray-800 mt-3" data-en="5 Ways to Be a Library Hero!" data-ms="5 Cara Jadi Wira Perpustakaan!">5 Ways to Be a Library Hero!</h2>
+    <p class="text-gray-500 font-semibold mt-2 max-w-xl mx-auto">Complete activities, earn points, unlock games, and climb the leaderboard!</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <!-- Module 1 -->
+    <a href="register.html" class="card module-card p-6 flex flex-col items-start gap-4 border-t-4 border-blue-500">
+      <div class="w-16 h-16 rounded-2xl flex items-center justify-center bg-blue-100">
+        <span class="card-icon">📝</span>
+      </div>
+      <div>
+        <span class="text-xs font-black text-blue-500 uppercase tracking-widest">Module 1</span>
+        <h3 class="text-xl font-fredoka text-gray-800 mt-1" data-en="User Registration" data-ms="Pendaftaran Pengguna">User Registration</h3>
+        <p class="text-sm text-gray-500 font-semibold mt-2">Register as a child or parent member. Create your profile and start your library journey!</p>
+      </div>
+      <span class="mt-auto bg-blue-50 text-blue-700 text-xs font-black px-3 py-1 rounded-full">+50 pts on sign-up 🎉</span>
+    </a>
+
+    <!-- Module 2 -->
+    <a href="book-donation.html" class="card module-card p-6 flex flex-col items-start gap-4 border-t-4 border-green-500">
+      <div class="w-16 h-16 rounded-2xl flex items-center justify-center bg-green-100">
+        <span class="card-icon">♻️</span>
+      </div>
+      <div>
+        <span class="text-xs font-black text-green-600 uppercase tracking-widest">Module 2</span>
+        <h3 class="text-xl font-fredoka text-gray-800 mt-1" data-en="Book Donation &amp; Reuse" data-ms="Derma &amp; Guna Semula Buku">Book Donation &amp; Reuse</h3>
+        <p class="text-sm text-gray-500 font-semibold mt-2">Donate books you've finished and take books others have shared. Reduce waste, spread knowledge!</p>
+      </div>
+      <span class="mt-auto bg-green-50 text-green-700 text-xs font-black px-3 py-1 rounded-full">+30 pts per donation 🌿</span>
+    </a>
+
+    <!-- Module 3 -->
+    <a href="catalog.html" class="card module-card p-6 flex flex-col items-start gap-4 border-t-4 border-indigo-500">
+      <div class="w-16 h-16 rounded-2xl flex items-center justify-center bg-indigo-100">
+        <span class="card-icon">🗂️</span>
+      </div>
+      <div>
+        <span class="text-xs font-black text-indigo-600 uppercase tracking-widest">Module 3</span>
+        <h3 class="text-xl font-fredoka text-gray-800 mt-1" data-en="Library Catalog" data-ms="Katalog Perpustakaan">Library Catalog</h3>
+        <p class="text-sm text-gray-500 font-semibold mt-2">Learn the Dewey Decimal System, browse books, and practise sorting. Be a true librarian!</p>
+      </div>
+      <span class="mt-auto bg-indigo-50 text-indigo-700 text-xs font-black px-3 py-1 rounded-full">+20 pts per sort activity 📚</span>
+    </a>
+
+    <!-- Module 4 -->
+    <a href="leaderboard.html" class="card module-card p-6 flex flex-col items-start gap-4 border-t-4 border-amber-500">
+      <div class="w-16 h-16 rounded-2xl flex items-center justify-center bg-amber-100">
+        <span class="card-icon">🏆</span>
+      </div>
+      <div>
+        <span class="text-xs font-black text-amber-600 uppercase tracking-widest">Module 4</span>
+        <h3 class="text-xl font-fredoka text-gray-800 mt-1" data-en="Leaderboard &amp; Rewards" data-ms="Papan Mata &amp; Ganjaran">Leaderboard &amp; Rewards</h3>
+        <p class="text-sm text-gray-500 font-semibold mt-2">See your rank, collect badges, and track your achievements. Challenge your friends to the top!</p>
+      </div>
+      <span class="mt-auto bg-amber-50 text-amber-700 text-xs font-black px-3 py-1 rounded-full">8 unique badges to collect 🎖️</span>
+    </a>
+
+    <!-- Module 5 -->
+    <a href="games.html" class="card module-card p-6 flex flex-col items-start gap-4 border-t-4 border-pink-500 sm:col-span-2 lg:col-span-1">
+      <div class="w-16 h-16 rounded-2xl flex items-center justify-center bg-pink-100">
+        <span class="card-icon">🎮</span>
+      </div>
+      <div>
+        <span class="text-xs font-black text-pink-600 uppercase tracking-widest">Module 5</span>
+        <h3 class="text-xl font-fredoka text-gray-800 mt-1" data-en="Games &amp; Challenges" data-ms="Permainan &amp; Cabaran">Games &amp; Challenges</h3>
+        <p class="text-sm text-gray-500 font-semibold mt-2">Use your earned points to unlock fun educational games. The more you participate, the more you can play!</p>
+      </div>
+      <span class="mt-auto bg-pink-50 text-pink-700 text-xs font-black px-3 py-1 rounded-full">5 games to unlock 🕹️</span>
+    </a>
+
+    <!-- CTA card -->
+    <div class="card p-6 flex flex-col items-center justify-center text-center gap-4 bg-gradient-to-br from-blue-600 to-purple-700 text-white border-0">
+      <div class="text-5xl">🌟</div>
+      <h3 class="font-fredoka text-2xl">Ready to Start?</h3>
+      <p class="text-sm opacity-80 font-semibold">Join hundreds of children already earning points &amp; reading more!</p>
+      <a href="register.html" class="btn w-full" style="background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.4);">Create My Account →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="py-16 px-6" style="background:linear-gradient(135deg,#f0fdf4,#ecfdf5);">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="bg-green-100 text-green-700 text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest" data-en="How It Works" data-ms="Cara Kerja">How It Works</span>
+      <h2 class="text-4xl font-fredoka text-gray-800 mt-3" data-en="Your Path to Being a Library Hero 🦸" data-ms="Perjalanan Menjadi Wira Perpustakaan 🦸">Your Path to Being a Library Hero 🦸</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-6 items-start">
+      <div class="text-center">
+        <div class="w-20 h-20 rounded-full bg-blue-600 text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">📝</div>
+        <div class="font-fredoka text-xl text-gray-800 mb-2" data-en="Step 1: Register" data-ms="Langkah 1: Daftar">Step 1: Register</div>
+        <p class="text-sm text-gray-500 font-semibold">Sign up for free and get 50 welcome points instantly!</p>
+      </div>
+      <div class="hidden sm:flex items-center justify-center pt-8">
+        <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
+      </div>
+      <div class="text-center">
+        <div class="w-20 h-20 rounded-full bg-green-600 text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">♻️</div>
+        <div class="font-fredoka text-xl text-gray-800 mb-2" data-en="Step 2: Participate" data-ms="Langkah 2: Sertai Aktiviti">Step 2: Participate</div>
+        <p class="text-sm text-gray-500 font-semibold">Donate books, sort the catalog, and complete challenges.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-20 h-20 rounded-full bg-purple-600 text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">🎮</div>
+        <div class="font-fredoka text-xl text-gray-800 mb-2" data-en="Step 3: Play &amp; Win" data-ms="Langkah 3: Main &amp; Menang">Step 3: Play &amp; Win</div>
+        <p class="text-sm text-gray-500 font-semibold">Unlock games, earn badges, and reach the top of the leaderboard!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="card p-8 md:p-12 bg-gradient-to-r from-green-50 to-teal-50 border border-green-200 flex flex-col md:flex-row gap-8 items-center">
+    <div class="text-6xl md:text-8xl flex-shrink-0">🌍</div>
+    <div class="flex-1">
+      <span class="text-xs font-black text-green-600 uppercase tracking-widest">♻️ Sustainability Focus</span>
+      <h3 class="text-3xl font-fredoka text-gray-800 mt-2 mb-3">Every Book Donated Saves the Planet!</h3>
+      <p class="text-gray-600 font-semibold text-sm leading-relaxed mb-4">
+        Our Book Donation &amp; Reuse module encourages children and families to share books instead of discarding them.
+        By extending the life of reading materials, we reduce waste and lower our carbon footprint —
+        while making books accessible to everyone in the community.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <div class="bg-green-100 rounded-xl px-4 py-2 text-center">
+          <div class="font-fredoka text-2xl text-green-700">640+</div>
+          <div class="text-xs font-bold text-green-600">Books Recycled</div>
+        </div>
+        <div class="bg-teal-100 rounded-xl px-4 py-2 text-center">
+          <div class="font-fredoka text-2xl text-teal-700">1.2 kg</div>
+          <div class="text-xs font-bold text-teal-600">CO₂ Saved Each</div>
+        </div>
+        <div class="bg-emerald-100 rounded-xl px-4 py-2 text-center">
+          <div class="font-fredoka text-2xl text-emerald-700">768 kg</div>
+          <div class="text-xs font-bold text-emerald-600">Total CO₂ Saved</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#0f172a;" class="text-white mt-4">
+  <div class="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-2 mb-4">
+        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-xl">📚</div>
+        <div>
+          <div class="font-fredoka text-blue-400 text-sm">Perpustakaan Awam Johor</div>
+          <div class="text-xs text-gray-400 font-semibold">Cawangan Taman Universiti</div>
+        </div>
+      </div>
+      <p class="text-sm text-gray-400 font-semibold">A gamified library experience for children &amp; families in Taman Universiti, Johor Bahru.</p>
+    </div>
+    <div>
+      <h4 class="font-fredoka text-lg mb-4 text-white">Quick Links</h4>
+      <div class="flex flex-col gap-2">
+        <a href="register.html" class="text-sm text-gray-400 hover:text-blue-400 font-semibold transition">📝 Register</a>
+        <a href="book-donation.html" class="text-sm text-gray-400 hover:text-green-400 font-semibold transition">♻️ Donate Books</a>
+        <a href="catalog.html" class="text-sm text-gray-400 hover:text-indigo-400 font-semibold transition">🔍 Book Catalog</a>
+        <a href="leaderboard.html" class="text-sm text-gray-400 hover:text-amber-400 font-semibold transition">🏆 Leaderboard</a>
+        <a href="games.html" class="text-sm text-gray-400 hover:text-pink-400 font-semibold transition">🎮 Games</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-fredoka text-lg mb-4 text-white">Contact</h4>
+      <div class="flex flex-col gap-2 text-sm text-gray-400 font-semibold">
+        <div>📍 Taman Universiti, Johor Bahru</div>
+        <div>📞 07-521 XXXX</div>
+        <div>✉️ tamuniv@ppaj.johor.gov.my</div>
+        <div class="mt-2">⏰ Mon–Fri: 9am – 6pm</div>
+        <div>⏰ Sat–Sun: 10am – 5pm</div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-4 text-center text-xs text-gray-500 font-semibold">
+    © 2025 Perpustakaan Awam Johor (PPAJ) – Active Library User Programme. Developed for Taman Universiti Branch.
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Simple scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 4 – Leaderboard & Rewards | Active Library User</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body>
+
+
+<nav class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-amber-500">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center text-xl shadow">📚</div>
+        <div>
+          <div class="font-fredoka text-blue-700 leading-tight text-sm">Perpustakaan Awam Johor</div>
+          <div class="text-xs text-gray-500 font-semibold">Cawangan Taman Universiti</div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="register.html" class="nav-link">📝 Daftar</a>
+        <a href="book-donation.html" class="nav-link">♻️ Derma Buku</a>
+        <a href="catalog.html" class="nav-link">🔍 Katalog</a>
+        <a href="leaderboard.html" class="nav-link">🏆 Papan Mata</a>
+        <a href="games.html" class="nav-link">🎮 Permainan</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="leaderboard.html" class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5 hover:bg-amber-100 transition">
+          <span>⭐</span><span class="font-bold text-amber-700 text-sm nav-points">0</span><span class="text-xs text-amber-600 hidden sm:inline font-semibold">pts</span>
+        </a>
+        <button onclick="LibraryApp.toggleLang()" class="lang-btn text-xs font-black border-2 border-gray-200 rounded-xl px-2.5 py-1.5 hover:bg-gray-50 transition text-gray-600 flex-shrink-0">🇲🇾 BM</button>
+        <span id="nav-greet" class="hidden sm:block text-sm font-bold text-gray-600"></span>
+        <button id="mob-btn" class="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition">
+          <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mob-menu" class="hidden lg:hidden pb-3 border-t border-gray-100 pt-2">
+      <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+      <a href="register.html" class="mobile-nav-link">📝 Daftar</a>
+      <a href="book-donation.html" class="mobile-nav-link">♻️ Derma Buku</a>
+      <a href="catalog.html" class="mobile-nav-link">🔍 Katalog</a>
+      <a href="leaderboard.html" class="mobile-nav-link">🏆 Papan Mata</a>
+      <a href="games.html" class="mobile-nav-link">🎮 Permainan</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="page-header" style="background:linear-gradient(135deg,#b45309,#d97706,#f59e0b);">
+  <div class="relative z-10 max-w-3xl mx-auto text-center text-white">
+    <span class="inline-block bg-white/20 border border-white/30 text-xs font-black px-3 py-1 rounded-full mb-4 backdrop-blur-sm uppercase tracking-widest" data-en="Module 4 – Motivation Engine" data-ms="Modul 4 – Enjin Motivasi">Module 4 – Motivation Engine</span>
+    <div class="text-5xl mb-3">🏆</div>
+    <h1 class="text-4xl font-fredoka mb-2" data-en="Leaderboard &amp; Rewards" data-ms="Papan Mata &amp; Ganjaran">Leaderboard &amp; Rewards</h1>
+    <p class="text-white/80 font-semibold text-sm max-w-lg mx-auto">Track your rank, showcase your badges, and see how you compare with other library heroes!</p>
+  </div>
+</div>
+
+
+<div class="max-w-5xl mx-auto px-4 py-10">
+
+  
+  <div id="my-stats" class="card p-6 mb-8" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;">
+    <div class="flex flex-col sm:flex-row items-center gap-6">
+      <div class="text-center flex-shrink-0">
+        <div class="text-6xl mb-2" id="stat-avatar">😊</div>
+        <div class="font-fredoka text-xl" id="stat-name">Guest</div>
+        <div class="text-xs opacity-70 font-semibold" id="stat-grade"></div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1 w-full">
+        <div class="bg-white/15 rounded-2xl p-4 text-center border border-white/20">
+          <div class="font-fredoka text-3xl text-yellow-300" id="stat-points">0</div>
+          <div class="text-xs font-bold opacity-80" data-en="Total Points" data-ms="Jumlah Mata">Total Points</div>
+        </div>
+        <div class="bg-white/15 rounded-2xl p-4 text-center border border-white/20">
+          <div class="font-fredoka text-3xl text-yellow-300" id="stat-rank">–</div>
+          <div class="text-xs font-bold opacity-80" data-en="My Rank" data-ms="Kedudukan Saya">My Rank</div>
+        </div>
+        <div class="bg-white/15 rounded-2xl p-4 text-center border border-white/20">
+          <div class="font-fredoka text-3xl text-yellow-300" id="stat-badges">0</div>
+          <div class="text-xs font-bold opacity-80" data-en="Badges" data-ms="Lencana">Badges</div>
+        </div>
+        <div class="bg-white/15 rounded-2xl p-4 text-center border border-white/20">
+          <div class="font-fredoka text-3xl text-yellow-300" id="stat-level">🌟</div>
+          <div class="text-xs font-bold opacity-80" id="stat-level-name">New Member</div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold opacity-80">Progress to next level</span>
+        <span class="text-xs font-bold opacity-80" id="next-level-text"></span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="level-progress" style="width:0%"></div>
+      </div>
+    </div>
+    <div id="no-user-notice" class="hidden mt-4 bg-white/10 border border-white/20 rounded-xl p-3 text-center text-sm font-semibold">
+      📝 <a href="register.html" class="underline font-black">Register now</a> to track your personal progress!
+    </div>
+  </div>
+
+  
+  <div class="mb-10">
+    <div class="text-center mb-6">
+      <h2 class="font-fredoka text-3xl text-gray-800">🥇 Top 3 This Month</h2>
+    </div>
+    <div class="flex items-end justify-center gap-4" id="podium-section">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  
+  <div class="card p-0 overflow-hidden mb-10">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+      <h3 class="font-fredoka text-2xl text-gray-800">📊 Full Rankings</h3>
+      <span class="text-xs font-black text-amber-600 bg-amber-50 px-3 py-1 rounded-full">All Time</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="bg-gray-50 border-b border-gray-100">
+            <th class="px-4 py-3 text-left text-xs font-black text-gray-400 uppercase">Rank</th>
+            <th class="px-4 py-3 text-left text-xs font-black text-gray-400 uppercase">Member</th>
+            <th class="px-4 py-3 text-left text-xs font-black text-gray-400 uppercase hidden sm:table-cell">Grade</th>
+            <th class="px-4 py-3 text-right text-xs font-black text-gray-400 uppercase">Points</th>
+            <th class="px-4 py-3 text-right text-xs font-black text-gray-400 uppercase hidden md:table-cell">Badges</th>
+            <th class="px-4 py-3 text-right text-xs font-black text-gray-400 uppercase hidden lg:table-cell">Engagement</th>
+          </tr>
+        </thead>
+        <tbody id="lb-table-body">
+          <!-- Rendered by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  
+  <div class="mb-8">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="font-fredoka text-3xl text-gray-800" data-en="🎖️ My Badge Collection" data-ms="🎖️ Koleksi Lencana Saya">🎖️ My Badge Collection</h2>
+      <span class="text-xs font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full" id="badge-count-label">0 / 8 earned</span>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="badge-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  
+  <div class="card p-6" style="background:linear-gradient(135deg,#fefce8,#fef9c3);">
+    <h3 class="font-fredoka text-2xl text-gray-800 mb-4" data-en="⭐ How to Earn More Points" data-ms="⭐ Cara Kumpul Lebih Mata">⭐ How to Earn More Points</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="flex items-center gap-3 bg-white rounded-xl p-3 border border-amber-100">
+        <span class="text-2xl">📝</span>
+        <div><div class="font-bold text-sm text-gray-800">Register</div><div class="text-xs text-gray-500 font-semibold">+50 pts one-time</div></div>
+      </div>
+      <div class="flex items-center gap-3 bg-white rounded-xl p-3 border border-amber-100">
+        <span class="text-2xl">♻️</span>
+        <div><div class="font-bold text-sm text-gray-800">Donate a Book</div><div class="text-xs text-gray-500 font-semibold">+30 pts each time</div></div>
+      </div>
+      <div class="flex items-center gap-3 bg-white rounded-xl p-3 border border-amber-100">
+        <span class="text-2xl">📚</span>
+        <div><div class="font-bold text-sm text-gray-800">Take a Donated Book</div><div class="text-xs text-gray-500 font-semibold">+10 pts each time</div></div>
+      </div>
+      <div class="flex items-center gap-3 bg-white rounded-xl p-3 border border-amber-100">
+        <span class="text-2xl">🗂️</span>
+        <div><div class="font-bold text-sm text-gray-800">Complete Sort Activity</div><div class="text-xs text-gray-500 font-semibold">+20 pts per activity</div></div>
+      </div>
+      <div class="flex items-center gap-3 bg-white rounded-xl p-3 border border-amber-100">
+        <span class="text-2xl">📖</span>
+        <div><div class="font-bold text-sm text-gray-800">Borrow a Book</div><div class="text-xs text-gray-500 font-semibold">+5 pts each time</div></div>
+      </div>
+      <div class="flex items-center gap-3 bg-white rounded-xl p-3 border border-amber-100">
+        <span class="text-2xl">🎮</span>
+        <div><div class="font-bold text-sm text-gray-800">Complete Games</div><div class="text-xs text-gray-500 font-semibold">+10–50 pts per game</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<footer style="background:#0f172a;" class="text-white mt-4">
+  <div class="max-w-6xl mx-auto px-6 py-8 text-center">
+    <p class="text-sm text-gray-400 font-semibold">© 2025 Perpustakaan Awam Johor – Active Library User Programme</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  const LEVELS = [
+    { name: 'New Member',       min: 0,    max: 49,   icon: '🌟', color: '#3b82f6' },
+    { name: 'Bookworm',         min: 50,   max: 199,  icon: '📚', color: '#6366f1' },
+    { name: 'Star Reader',      min: 200,  max: 499,  icon: '⭐', color: '#f59e0b' },
+    { name: 'Green Hero',       min: 500,  max: 999,  icon: '♻️', color: '#16a34a' },
+    { name: 'Library Guardian', min: 1000, max: Infinity, icon: '🏛️', color: '#ea580c' },
+  ];
+
+  function getLevel(pts) {
+    return LEVELS.find(l => pts >= l.min && pts <= l.max) || LEVELS[0];
+  }
+
+  function renderStats() {
+    const user = LibraryApp.getUser();
+    const pts  = LibraryApp.getPoints();
+    const board = LibraryApp.getLeaderboard();
+    const rank  = board.findIndex(u => u.isMe) + 1 || (user ? board.length : '–');
+    const badges = LibraryApp.getBadges();
+    const lv = getLevel(pts);
+    const nextLv = LEVELS.find(l => l.min > pts) || LEVELS[LEVELS.length - 1];
+
+    document.getElementById('stat-avatar').textContent = user?.avatar || '😊';
+    document.getElementById('stat-name').textContent   = user?.name  || 'Guest – Register to track progress';
+    document.getElementById('stat-grade').textContent  = user?.grade || '';
+    document.getElementById('stat-points').textContent = pts.toLocaleString();
+    document.getElementById('stat-rank').textContent   = rank || '–';
+    document.getElementById('stat-badges').textContent = badges.length;
+    document.getElementById('stat-level').textContent  = lv.icon;
+    document.getElementById('stat-level-name').textContent = lv.name;
+
+    if (!user) document.getElementById('no-user-notice').classList.remove('hidden');
+
+    // Progress bar
+    const progressPct = nextLv.min === Infinity ? 100
+      : Math.min(100, Math.round(((pts - lv.min) / (nextLv.min - lv.min)) * 100));
+    document.getElementById('level-progress').style.width = progressPct + '%';
+    document.getElementById('next-level-text').textContent =
+      nextLv.min === Infinity ? 'Max Level Reached! 🎉' : `${nextLv.name} in ${nextLv.min - pts} pts`;
+  }
+
+  function renderPodium() {
+    const board = LibraryApp.getLeaderboard();
+    const top3 = board.slice(0, 3);
+    const podiumOrder = [1, 0, 2]; // silver, gold, bronze display order
+    const heights = ['h-24', 'h-32', 'h-16'];
+    const colors  = ['bg-gray-400', 'bg-amber-400', 'bg-orange-400'];
+    const labels  = ['🥈 2nd', '🥇 1st', '🥉 3rd'];
+    const section = document.getElementById('podium-section');
+    section.innerHTML = podiumOrder.map((idx, pos) => {
+      const u = top3[idx];
+      if (!u) return '';
+      return `
+        <div class="text-center flex flex-col items-center">
+          <div class="text-3xl mb-1">${u.avatar}</div>
+          <div class="font-bold text-xs text-gray-700 mb-1 max-w-[80px] truncate">${u.name.split(' ')[0]}</div>
+          <div class="font-fredoka text-sm text-amber-600 mb-2">${u.pts.toLocaleString()} pts</div>
+          <div class="${colors[pos]} ${heights[pos]} w-20 rounded-t-2xl flex items-center justify-center text-white font-fredoka text-lg shadow-md">
+            ${labels[pos]}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderLeaderboard() {
+    const board = LibraryApp.getLeaderboard();
+    const rankIcons = ['🥇', '🥈', '🥉'];
+    const n = board.length;
+    const body = document.getElementById('lb-table-body');
+    body.innerHTML = board.map((u, i) => {
+      const eng = LibraryApp.calcEngagement(u.pts, u.badges, i + 1, n, u.challenges || 0);
+      const isMe = u.isMe;
+      return `
+        <tr class="${isMe ? 'bg-blue-50 border-l-4 border-blue-500' : i % 2 === 0 ? 'bg-white' : 'bg-gray-50'} hover:bg-amber-50 transition">
+          <td class="px-4 py-3">
+            <span class="font-fredoka text-xl">${i < 3 ? rankIcons[i] : '#' + (i + 1)}</span>
+          </td>
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${u.avatar}</span>
+              <div>
+                <div class="font-bold text-sm text-gray-800">${u.name}${isMe ? ' <span class="text-xs text-blue-600 font-black">(You)</span>' : ''}</div>
+                <div class="text-xs text-gray-400 font-semibold sm:hidden">${u.grade}</div>
+              </div>
+            </div>
+          </td>
+          <td class="px-4 py-3 hidden sm:table-cell text-sm font-semibold text-gray-500">${u.grade}</td>
+          <td class="px-4 py-3 text-right font-fredoka text-lg text-amber-600">${u.pts.toLocaleString()}</td>
+          <td class="px-4 py-3 text-right hidden md:table-cell">
+            <span class="font-bold text-purple-600">${'🎖️'.repeat(Math.min(u.badges, 5))}</span>
+            <span class="text-xs text-gray-400 ml-1">×${u.badges}</span>
+          </td>
+          <td class="px-4 py-3 text-right hidden lg:table-cell">
+            <span class="font-fredoka text-sm text-indigo-600">${eng.toLocaleString()}</span>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderBadges() {
+    const earned = LibraryApp.getBadges().map(b => b.id);
+    const all    = LibraryApp.BADGE_DEFS;
+    document.getElementById('badge-count-label').textContent = `${earned.length} / ${all.length} earned`;
+
+    const bgMap = { blue:'bg-blue-100 border-blue-200', indigo:'bg-indigo-100 border-indigo-200', green:'bg-green-100 border-green-200', amber:'bg-amber-100 border-amber-200', purple:'bg-purple-100 border-purple-200', teal:'bg-teal-100 border-teal-200', pink:'bg-pink-100 border-pink-200', orange:'bg-orange-100 border-orange-200' };
+    const textMap = { blue:'text-blue-700', indigo:'text-indigo-700', green:'text-green-700', amber:'text-amber-700', purple:'text-purple-700', teal:'text-teal-700', pink:'text-pink-700', orange:'text-orange-700' };
+
+    document.getElementById('badge-grid').innerHTML = all.map(b => {
+      const isEarned = earned.includes(b.id);
+      const bg = bgMap[b.color] || 'bg-gray-100 border-gray-200';
+      const tx = textMap[b.color] || 'text-gray-700';
+      return `
+        <div class="card p-4 text-center border ${isEarned ? bg : 'border-gray-200'} ${isEarned ? '' : 'opacity-40 grayscale'}">
+          <div class="text-4xl mb-2 ${isEarned ? '' : 'filter grayscale'}">${b.icon}</div>
+          <div class="font-fredoka text-base ${isEarned ? tx : 'text-gray-500'}">${b.name}</div>
+          <div class="text-xs font-semibold text-gray-400 mt-1">${b.desc}</div>
+          ${isEarned ? `<div class="mt-2 text-xs font-black text-green-600 bg-green-50 rounded-full px-2 py-0.5">✅ Earned</div>` : `<div class="mt-2 text-xs font-black text-gray-400 bg-gray-50 rounded-full px-2 py-0.5">🔒 ${b.pts === 0 ? 'Register to unlock' : b.pts + ' pts needed'}</div>`}
+        </div>
+      `;
+    }).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderStats();
+    renderPodium();
+    renderLeaderboard();
+    renderBadges();
+  });
+</script>
+</body>
+</html>

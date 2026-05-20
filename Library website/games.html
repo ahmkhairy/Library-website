@@ -1,0 +1,654 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 5 – Games | Active Library User</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body>
+
+
+<nav class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-pink-500">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center text-xl shadow">📚</div>
+        <div>
+          <div class="font-fredoka text-blue-700 leading-tight text-sm">Perpustakaan Awam Johor</div>
+          <div class="text-xs text-gray-500 font-semibold">Cawangan Taman Universiti</div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="register.html" class="nav-link">📝 Daftar</a>
+        <a href="book-donation.html" class="nav-link">♻️ Derma Buku</a>
+        <a href="catalog.html" class="nav-link">🔍 Katalog</a>
+        <a href="leaderboard.html" class="nav-link">🏆 Papan Mata</a>
+        <a href="games.html" class="nav-link">🎮 Permainan</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="leaderboard.html" class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5 hover:bg-amber-100 transition">
+          <span>⭐</span><span class="font-bold text-amber-700 text-sm nav-points">0</span><span class="text-xs text-amber-600 hidden sm:inline font-semibold">pts</span>
+        </a>
+        <button onclick="LibraryApp.toggleLang()" class="lang-btn text-xs font-black border-2 border-gray-200 rounded-xl px-2.5 py-1.5 hover:bg-gray-50 transition text-gray-600 flex-shrink-0">🇲🇾 BM</button>
+        <span id="nav-greet" class="hidden sm:block text-sm font-bold text-gray-600"></span>
+        <button id="mob-btn" class="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition">
+          <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mob-menu" class="hidden lg:hidden pb-3 border-t border-gray-100 pt-2">
+      <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+      <a href="register.html" class="mobile-nav-link">📝 Daftar</a>
+      <a href="book-donation.html" class="mobile-nav-link">♻️ Derma Buku</a>
+      <a href="catalog.html" class="mobile-nav-link">🔍 Katalog</a>
+      <a href="leaderboard.html" class="mobile-nav-link">🏆 Papan Mata</a>
+      <a href="games.html" class="mobile-nav-link">🎮 Permainan</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="page-header" style="background:linear-gradient(135deg,#be185d,#db2777,#f472b6);">
+  <div class="relative z-10 max-w-3xl mx-auto text-center text-white">
+    <span class="inline-block bg-white/20 border border-white/30 text-xs font-black px-3 py-1 rounded-full mb-4 backdrop-blur-sm uppercase tracking-widest" data-en="Module 5 – Gamification" data-ms="Modul 5 – Gamifikasi">Module 5 – Gamification</span>
+    <div class="text-5xl mb-3">🎮</div>
+    <h1 class="text-4xl font-fredoka mb-2" data-en="Games &amp; Challenges" data-ms="Permainan &amp; Cabaran">Games &amp; Challenges</h1>
+    <p class="text-white/80 font-semibold text-sm max-w-lg mx-auto">Use points you've earned from Modules 1–4 to unlock educational games. The more you participate, the more you can play!</p>
+    <div class="mt-6 inline-block bg-white/15 border border-white/30 rounded-2xl px-6 py-3 backdrop-blur-sm">
+      <div class="text-xs font-black opacity-80 uppercase mb-1" data-en="My Points Balance" data-ms="Baki Mata Saya">My Points Balance</div>
+      <div class="font-fredoka text-4xl text-yellow-300"><span id="my-points-display">0</span> ⭐</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="max-w-5xl mx-auto px-4 mt-8 mb-2">
+  <div class="card p-5 flex flex-col sm:flex-row items-center gap-4" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);">
+    <span class="text-4xl flex-shrink-0">💡</span>
+    <div>
+      <div class="font-fredoka text-xl text-orange-800 mb-1" data-en="How to Unlock Games" data-ms="Cara Membuka Permainan">How to Unlock Games</div>
+      <p class="text-sm text-orange-700 font-semibold">Earn points through <strong>registering</strong>, <strong>donating books</strong>, <strong>sorting the catalog</strong>, and <strong>borrowing books</strong>. Each game requires a certain amount of points to unlock — spend them to play! Your points stay; spending only activates the game.</p>
+    </div>
+    <a href="book-donation.html" class="btn btn-orange btn-sm flex-shrink-0">Earn Points ♻️</a>
+  </div>
+</div>
+
+
+<div class="max-w-5xl mx-auto px-4 py-8">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="games-grid">
+    <!-- Rendered by JS -->
+  </div>
+</div>
+
+
+<div id="game-area" class="hidden max-w-3xl mx-auto px-4 pb-10">
+  <div class="card p-6 sm:p-8">
+    <div id="game-container"></div>
+  </div>
+</div>
+
+
+<div id="lock-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onclick="closeLockModal(event)">
+  <div class="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl text-center" onclick="event.stopPropagation()">
+    <div class="text-6xl mb-4">🔒</div>
+    <h3 class="font-fredoka text-2xl text-gray-800 mb-2" id="lock-title">Game Locked</h3>
+    <p class="text-gray-500 font-semibold text-sm mb-2" id="lock-desc"></p>
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+      <div class="text-xs font-black text-amber-600 mb-1" data-en="Points Required" data-ms="Mata Diperlukan">Points Required</div>
+      <div class="font-fredoka text-3xl text-amber-600" id="lock-pts-needed">– pts</div>
+      <div class="text-xs text-amber-500 font-semibold mt-1">You have: <span class="font-black" id="lock-my-pts">0</span> pts</div>
+      <div class="progress-bar mt-3">
+        <div class="progress-fill" id="lock-progress" style="width:0%;background:linear-gradient(90deg,#f59e0b,#ea580c);"></div>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <a href="book-donation.html" class="btn btn-green flex-1">Earn Points ♻️</a>
+      <button onclick="closeLockModal()" class="btn btn-outline flex-1">Close</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stars { color: #f59e0b; letter-spacing: 2px; }
+  .game-choice {
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2.5px solid #e2e8f0;
+    background: #fff;
+    text-align: left;
+    width: 100%;
+  }
+  .game-choice:hover { border-color: #6366f1; background: #f5f3ff; transform: translateX(4px); }
+  .game-choice.correct { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+  .game-choice.wrong   { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+  .wordhunt-cell {
+    width: 40px; height: 40px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.1rem; cursor: pointer;
+    background: #fff; transition: all 0.15s;
+    user-select: none;
+  }
+  .wordhunt-cell:hover { background: #eff6ff; border-color: #3b82f6; }
+  .wordhunt-cell.selected { background: #3b82f6; color: #fff; border-color: #1d4ed8; }
+  .wordhunt-cell.found { background: #16a34a; color: #fff; border-color: #15803d; }
+</style>
+
+<script src="js/app.js"></script>
+<script>
+────
+const GAMES = [
+  {
+    id: 'library_quiz',
+    name: 'Library Quiz',
+    icon: '❓',
+    desc: 'Test your knowledge about library rules, the Dewey Decimal System, and how libraries work!',
+    pts_required: 0,
+    reward: 20,
+    difficulty: '⭐',
+    color: 'from-blue-500 to-blue-700',
+    tag: 'Quiz',
+  },
+  {
+    id: 'word_hunt',
+    name: 'Word Hunt',
+    icon: '🔤',
+    desc: 'Find hidden library-related words in a letter grid. How fast can you spot them all?',
+    pts_required: 50,
+    reward: 25,
+    difficulty: '⭐⭐',
+    color: 'from-indigo-500 to-purple-600',
+    tag: 'Word Game',
+  },
+  {
+    id: 'dewey_match',
+    name: 'Dewey Match',
+    icon: '🗂️',
+    desc: 'Match book topics to their correct Dewey Decimal numbers. Beat the clock for bonus points!',
+    pts_required: 100,
+    reward: 30,
+    difficulty: '⭐⭐',
+    color: 'from-purple-500 to-pink-600',
+    tag: 'Memory',
+  },
+  {
+    id: 'book_puzzle',
+    name: 'Book Cover Puzzle',
+    icon: '🧩',
+    desc: 'Arrange scrambled words to reconstruct famous book titles. Unscramble as many as you can!',
+    pts_required: 200,
+    reward: 35,
+    difficulty: '⭐⭐⭐',
+    color: 'from-green-500 to-teal-600',
+    tag: 'Puzzle',
+  },
+  {
+    id: 'story_builder',
+    name: 'Story Builder',
+    icon: '✍️',
+    desc: 'Put story sentences in the right order to build a complete short story. Great for literacy!',
+    pts_required: 350,
+    reward: 40,
+    difficulty: '⭐⭐⭐',
+    color: 'from-orange-500 to-red-500',
+    tag: 'Creative',
+  },
+  {
+    id: 'shelf_master',
+    name: 'Shelf Master',
+    icon: '📦',
+    desc: 'Sort books onto the correct shelves using Dewey numbers. The ultimate library challenge!',
+    pts_required: 500,
+    reward: 50,
+    difficulty: '⭐⭐⭐⭐',
+    color: 'from-rose-600 to-pink-700',
+    tag: 'Challenge',
+  },
+];
+
+
+function getPlayed() {
+  try { return JSON.parse(localStorage.getItem('lib_played') || '[]'); } catch { return []; }
+}
+function setPlayed(arr) { localStorage.setItem('lib_played', JSON.stringify(arr)); }
+
+function renderGames() {
+  const pts   = LibraryApp.getPoints();
+  const played = getPlayed();
+  const grid  = document.getElementById('games-grid');
+  document.getElementById('my-points-display').textContent = pts.toLocaleString();
+
+  grid.innerHTML = GAMES.map(g => {
+    const unlocked  = pts >= g.pts_required;
+    const completed = played.includes(g.id);
+    return `
+      <div class="card game-card ${unlocked ? '' : 'game-locked'} cursor-pointer"
+           style="background:linear-gradient(135deg,${unlocked ? '' : '#1e293b,#334155'})"
+           onclick="${unlocked ? `launchGame('${g.id}')` : `showLocked('${g.id}')`}">
+        <div class="relative rounded-2xl overflow-hidden" style="background:linear-gradient(135deg,${g.color.replace('from-','').replace('to-',',')}); padding:24px;">
+          <div class="text-center text-white relative z-10">
+            <div class="text-5xl mb-2">${g.icon}</div>
+            <div class="font-fredoka text-xl mb-1">${g.name}</div>
+            <div class="text-xs font-black opacity-80 uppercase tracking-widest bg-white/20 rounded-full px-2 py-0.5 inline-block">${g.tag}</div>
+          </div>
+          ${!unlocked ? `
+            <div class="lock-badge">
+              <div class="text-2xl">🔒</div>
+              <div class="text-xs font-black mt-1">${g.pts_required} pts to unlock</div>
+            </div>
+          ` : ''}
+        </div>
+        <div class="p-4">
+          <p class="text-sm text-gray-500 font-semibold mb-3">${g.desc}</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-black text-gray-400 mb-0.5">Difficulty</div>
+              <div class="stars text-sm">${g.difficulty}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs font-black text-gray-400 mb-0.5">Reward</div>
+              <div class="font-fredoka text-lg text-amber-600">+${g.reward} pts</div>
+            </div>
+          </div>
+          <div class="mt-3">
+            ${completed ? `<div class="btn w-full text-center" style="background:#f0fdf4;color:#16a34a;border:2px solid #bbf7d0;cursor:default;">✅ Completed!</div>` :
+              unlocked ? `<div class="btn btn-primary w-full" onclick="launchGame('${g.id}')">▶ Play Now</div>` :
+              `<div class="btn w-full text-center" style="background:#f1f5f9;color:#94a3b8;cursor:not-allowed;">🔒 ${g.pts_required} pts needed</div>`}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function showLocked(gameId) {
+  const g   = GAMES.find(x => x.id === gameId);
+  const pts = LibraryApp.getPoints();
+  document.getElementById('lock-title').textContent   = g.name + ' is Locked';
+  document.getElementById('lock-desc').textContent    = g.desc;
+  document.getElementById('lock-pts-needed').textContent = g.pts_required + ' pts';
+  document.getElementById('lock-my-pts').textContent  = pts;
+  document.getElementById('lock-progress').style.width = Math.min(100, Math.round((pts / g.pts_required) * 100)) + '%';
+  document.getElementById('lock-modal').classList.remove('hidden');
+}
+function closeLockModal(e) {
+  if (!e || e.target === document.getElementById('lock-modal'))
+    document.getElementById('lock-modal').classList.add('hidden');
+}
+
+────
+function launchGame(gameId) {
+  const area = document.getElementById('game-area');
+  area.classList.remove('hidden');
+  area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const container = document.getElementById('game-container');
+
+  if (gameId === 'library_quiz') renderQuiz(container, gameId);
+  else if (gameId === 'word_hunt') renderWordHunt(container, gameId);
+  else if (gameId === 'dewey_match') renderDeweyMatch(container, gameId);
+  else if (gameId === 'book_puzzle') renderBookPuzzle(container, gameId);
+  else if (gameId === 'story_builder') renderStoryBuilder(container, gameId);
+  else if (gameId === 'shelf_master') renderShelfMaster(container, gameId);
+}
+
+function completeGame(gameId, reward) {
+  const played = getPlayed();
+  if (!played.includes(gameId)) {
+    played.push(gameId);
+    setPlayed(played);
+    LibraryApp.addPoints(reward, `Completed: ${GAMES.find(g=>g.id===gameId)?.name}`);
+    LibraryApp.logActivity({ type: 'challenge', name: gameId });
+    LibraryApp.addBadge({ id: 'game_champion', name: 'Game Champion', icon: '🎮', color: 'pink', desc: 'Unlocked and completed a game' });
+  }
+  renderGames();
+}
+
+────
+const QUIZ_QS = [
+  { q:'What does the Dewey Decimal System help us do?', opts:['Organise library books by number','Count how many books there are','Find the longest book','None of the above'], ans:0 },
+  { q:'Which Dewey class covers Science books?', opts:['200','400','500','900'], ans:2 },
+  { q:'What does "on loan" mean for a library book?', opts:['The book is lost','Someone has borrowed it','The book is damaged','The book is new'], ans:1 },
+  { q:'What is a good reason to donate a book?', opts:['To earn money','So others can read it and reduce waste','Because you don\'t like reading','To make the library bigger'], ans:1 },
+  { q:'Which letter prefix is used for Children\'s books in our library?', opts:['C','K','J','X'], ans:2 },
+];
+
+function renderQuiz(container, gameId) {
+  let current = 0, score = 0;
+  function showQ() {
+    if (current >= QUIZ_QS.length) {
+      const reward = GAMES.find(g=>g.id===gameId).reward;
+      const passed = score >= 3;
+      container.innerHTML = `
+        <div class="text-center">
+          <div class="text-6xl mb-4">${passed ? '🎉' : '💪'}</div>
+          <h3 class="font-fredoka text-3xl mb-2 ${passed ? 'text-green-700':'text-amber-700'}">${passed ? 'Well Done!' : 'Keep Practising!'}</h3>
+          <p class="font-semibold text-gray-600 mb-6">You scored <strong>${score}/${QUIZ_QS.length}</strong></p>
+          ${passed ? `<div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6"><div class="font-fredoka text-3xl text-amber-600">+${reward} pts</div><div class="text-sm text-amber-600 font-semibold">Added to your account!</div></div>` : ''}
+          <div class="flex gap-3 justify-center">
+            <button onclick="launchGame('${gameId}')" class="btn btn-primary">Try Again</button>
+            <button onclick="document.getElementById('game-area').classList.add('hidden')" class="btn btn-outline">Close</button>
+          </div>
+        </div>`;
+      if (passed) completeGame(gameId, reward);
+      return;
+    }
+    const q = QUIZ_QS[current];
+    container.innerHTML = `
+      <div class="mb-2 flex items-center justify-between">
+        <span class="font-fredoka text-2xl text-gray-800">❓ Library Quiz</span>
+        <span class="text-sm font-bold text-gray-400">Q${current+1}/${QUIZ_QS.length} · Score: ${score}</span>
+      </div>
+      <div class="progress-bar mb-6"><div class="progress-fill" style="width:${(current/QUIZ_QS.length)*100}%"></div></div>
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 mb-5">
+        <p class="font-bold text-gray-800 text-lg">${q.q}</p>
+      </div>
+      <div class="flex flex-col gap-3" id="choices"></div>
+    `;
+    q.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'game-choice';
+      btn.textContent = `${['A','B','C','D'][i]}. ${opt}`;
+      btn.onclick = () => {
+        document.querySelectorAll('.game-choice').forEach(b => b.disabled = true);
+        if (i === q.ans) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('wrong'); document.querySelectorAll('.game-choice')[q.ans].classList.add('correct'); }
+        setTimeout(() => { current++; showQ(); }, 1200);
+      };
+      document.getElementById('choices').appendChild(btn);
+    });
+  }
+  showQ();
+}
+
+────
+function renderWordHunt(container, gameId) {
+  const words = ['BOOK', 'READ', 'LIBRARY', 'SHELF', 'DEWEY'];
+  const found = new Set();
+  const SIZE = 8;
+  let grid = Array.from({length:SIZE}, () => Array(SIZE).fill(''));
+  const placed = [];
+
+  // Place words horizontally
+  const placements = [
+    {word:'BOOK', r:1, c:2, dir:'h'}, {word:'READ', r:3, c:4, dir:'h'},
+    {word:'LIBRARY', r:5, c:0, dir:'h'}, {word:'SHELF', r:2, c:5, dir:'h'},
+    {word:'DEWEY', r:6, c:3, dir:'h'},
+  ];
+  placements.forEach(({word,r,c,dir}) => {
+    word.split('').forEach((ch, i) => { grid[r][dir==='h'?c+i:r+i][dir==='h'?'':0] = ch; if(dir==='h') grid[r][c+i]=ch; else grid[r+i][c]=ch; });
+    placed.push({word, r, c, dir, cells: word.split('').map((_,i)=>[r,dir==='h'?c+i:r+i]) });
+  });
+  // Fill blanks
+  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) if(!grid[r][c]) grid[r][c]=alpha[Math.floor(Math.random()*alpha.length)];
+
+  let selecting=[], selectedCells=new Set();
+
+  function render() {
+    container.innerHTML = `
+      <div class="mb-4 flex items-center justify-between">
+        <span class="font-fredoka text-2xl text-gray-800">🔤 Word Hunt</span>
+        <span class="text-sm font-bold text-green-600">Found: ${found.size}/${words.length}</span>
+      </div>
+      <div class="flex flex-wrap gap-2 mb-4">
+        ${words.map(w=>`<span class="text-sm font-black px-3 py-1 rounded-full ${found.has(w)?'bg-green-100 text-green-700 line-through':'bg-gray-100 text-gray-600'}">${w}</span>`).join('')}
+      </div>
+      <div class="grid gap-1 mb-4" style="grid-template-columns:repeat(${SIZE},40px);justify-content:center;" id="wh-grid"></div>
+      <div class="flex gap-3">
+        <button onclick="launchGame('word_hunt')" class="btn btn-outline btn-sm">🔄 Reset</button>
+        <button onclick="document.getElementById('game-area').classList.add('hidden')" class="btn btn-outline btn-sm">Close</button>
+      </div>
+    `;
+    const g = document.getElementById('wh-grid');
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) {
+      const cell = document.createElement('div');
+      cell.className = 'wordhunt-cell';
+      cell.textContent = grid[r][c];
+      cell.dataset.r = r; cell.dataset.c = c;
+      const key = `${r},${c}`;
+      if(selectedCells.has(key)) cell.classList.add('selected');
+      // Check if found
+      placed.forEach(p => {
+        if(found.has(p.word) && p.cells.some(([pr,pc])=>pr===r&&pc===c)) cell.classList.add('found');
+      });
+      cell.onclick = () => {
+        if(cell.classList.contains('found')) return;
+        selecting.push([r,c]);
+        selectedCells.add(key);
+        cell.classList.add('selected');
+        // Check if any word formed
+        const sel = selecting.map(([r,c])=>grid[r][c]).join('');
+        const reverse = sel.split('').reverse().join('');
+        words.forEach(w => {
+          if((sel===w||reverse===w) && !found.has(w)) {
+            found.add(w);
+            LibraryApp.showPointsToast(5, `Found "${w}"!`);
+            selecting=[]; selectedCells=new Set();
+            if(found.size===words.length) {
+              setTimeout(()=>{
+                completeGame(gameId, GAMES.find(g=>g.id===gameId).reward);
+                alert('🎉 All words found! +25 points earned!');
+              },500);
+            }
+            render(); return;
+          }
+        });
+        if(selecting.length > 7) { selecting=[]; selectedCells=new Set(); }
+        render();
+      };
+      g.appendChild(cell);
+    }
+  }
+  render();
+}
+
+────
+function renderDeweyMatch(container, gameId) {
+  const pairs = [
+    ['Science & Maths', '500'], ['Religion', '200'], ['History', '900'],
+    ['Language', '400'], ['Technology', '600'], ['Arts', '700'],
+  ];
+  const shuffled = [...pairs].sort(()=>Math.random()-.5);
+  let matched = 0;
+
+  container.innerHTML = `
+    <div class="mb-4"><span class="font-fredoka text-2xl text-gray-800">🗂️ Dewey Match</span></div>
+    <p class="text-sm text-gray-500 font-semibold mb-5">Match each subject area to its Dewey Decimal number.</p>
+    <div class="flex flex-col gap-3" id="dewey-rows"></div>
+    <button onclick="checkDeweyMatch('${gameId}')" class="btn btn-purple w-full mt-5">✅ Check Answers</button>
+    <div id="dewey-result" class="hidden mt-4 rounded-2xl p-4 text-center"></div>
+  `;
+
+  document.getElementById('dewey-rows').innerHTML = shuffled.map((p,i)=>`
+    <div class="flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+      <span class="font-bold text-sm text-gray-800 flex-1">${p[0]}</span>
+      <select data-correct="${p[1]}" class="dewey-sel form-input" style="width:auto;padding:6px 10px;font-size:.85rem;">
+        <option value="">Pick...</option>
+        <option>000</option><option>100</option><option>200</option><option>300</option>
+        <option>400</option><option>500</option><option>600</option><option>700</option>
+        <option>800</option><option>900</option>
+      </select>
+    </div>
+  `).join('');
+}
+
+window.checkDeweyMatch = function(gameId) {
+  const sels = document.querySelectorAll('.dewey-sel');
+  let score = 0;
+  sels.forEach(s => {
+    if (s.value === s.dataset.correct) { score++; s.style.borderColor='#16a34a'; s.style.background='#f0fdf4'; }
+    else { s.style.borderColor='#dc2626'; s.style.background='#fef2f2'; }
+  });
+  const res = document.getElementById('dewey-result');
+  res.classList.remove('hidden');
+  if (score >= 5) {
+    res.className='mt-4 rounded-2xl p-4 text-center bg-green-50 border border-green-200';
+    res.innerHTML=`<div class="text-3xl mb-1">🎉</div><div class="font-fredoka text-xl text-green-700">Excellent! ${score}/${sels.length} correct!</div>`;
+    completeGame(gameId, GAMES.find(g=>g.id===gameId).reward);
+  } else {
+    res.className='mt-4 rounded-2xl p-4 text-center bg-amber-50 border border-amber-200';
+    res.innerHTML=`<div class="text-3xl mb-1">💪</div><div class="font-fredoka text-xl text-amber-700">${score}/${sels.length} – Keep trying!</div>`;
+  }
+};
+
+────
+function renderBookPuzzle(container, gameId) {
+  const titles = ['HARRY POTTER','DORAEMON','NARNIA','TINTIN','RAPUNZEL'];
+  let idx=0, score=0;
+
+  function showPuzzle() {
+    if(idx>=titles.length) {
+      const reward = GAMES.find(g=>g.id===gameId).reward;
+      container.innerHTML=`<div class="text-center"><div class="text-6xl mb-4">🎉</div><h3 class="font-fredoka text-3xl text-green-700 mb-2">Puzzle Master!</h3><p class="font-semibold text-gray-600 mb-6">Score: ${score}/${titles.length}</p><button onclick="document.getElementById('game-area').classList.add('hidden')" class="btn btn-primary">Back to Games</button></div>`;
+      if(score>=3) completeGame(gameId, reward);
+      return;
+    }
+    const title = titles[idx];
+    const scrambled = title.split('').sort(()=>Math.random()-.5).join('');
+    container.innerHTML=`
+      <div class="mb-4 flex justify-between items-center">
+        <span class="font-fredoka text-2xl text-gray-800">🧩 Unscramble!</span>
+        <span class="text-sm font-bold text-gray-400">${idx+1}/${titles.length}</span>
+      </div>
+      <div class="bg-purple-50 border border-purple-200 rounded-2xl p-6 text-center mb-5">
+        <div class="text-xs font-black text-purple-500 uppercase mb-2">Scrambled Book Title</div>
+        <div class="font-fredoka text-4xl text-purple-700 tracking-widest">${scrambled}</div>
+      </div>
+      <input type="text" id="puzzle-input" class="form-input text-center font-fredoka text-xl mb-4" placeholder="Type the correct title..." />
+      <button onclick="checkPuzzle('${title}','${gameId}')" class="btn btn-purple w-full">Submit Answer</button>
+      <div id="puzzle-result" class="hidden mt-3"></div>
+    `;
+    document.getElementById('puzzle-input').addEventListener('keydown', e => { if(e.key==='Enter') window.checkPuzzle(title,gameId); });
+  }
+  window.checkPuzzle = (title, gameId) => {
+    const input = document.getElementById('puzzle-input').value.toUpperCase().trim();
+    const res = document.getElementById('puzzle-result');
+    res.classList.remove('hidden');
+    if(input===title) {
+      score++; idx++;
+      res.innerHTML=`<div class="bg-green-50 border border-green-200 rounded-xl p-3 text-center text-green-700 font-bold">✅ Correct! It's "${title}"</div>`;
+    } else {
+      idx++;
+      res.innerHTML=`<div class="bg-red-50 border border-red-200 rounded-xl p-3 text-center text-red-600 font-bold">❌ The answer was: ${title}</div>`;
+    }
+    setTimeout(showPuzzle, 1500);
+  };
+  showPuzzle();
+}
+
+────
+function renderStoryBuilder(container, gameId) {
+  const story = [
+    'Ali went to the library after school.',
+    'He looked for a book about dinosaurs.',
+    'The librarian helped him find it on shelf 567.',
+    'Ali read the whole book in one afternoon!',
+    'He returned it on time and borrowed another one.',
+  ];
+  const shuffled = [...story].sort(()=>Math.random()-.5);
+  let order = [];
+
+  function renderSB() {
+    container.innerHTML=`
+      <div class="mb-4"><span class="font-fredoka text-2xl text-gray-800">✍️ Story Builder</span></div>
+      <p class="text-sm text-gray-500 font-semibold mb-4">Click the sentences in the correct order to tell Ali's story!</p>
+      <div class="flex flex-col gap-2 mb-4" id="sb-sentences">
+        ${shuffled.map((s,i)=>`<button data-idx="${i}" onclick="selectSentence(${i})" id="sb-${i}" class="game-choice text-sm">${s}</button>`).join('')}
+      </div>
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 min-h-[80px] mb-4">
+        <div class="text-xs font-black text-blue-500 uppercase mb-2">Your Story So Far</div>
+        <div id="sb-built" class="text-sm text-gray-700 font-semibold"></div>
+      </div>
+      <button onclick="checkStory('${gameId}')" class="btn btn-orange w-full">✅ Check My Story</button>
+      <div id="sb-result" class="hidden mt-3"></div>
+    `;
+    order=[];
+  }
+
+  window.selectSentence = (i) => {
+    const btn = document.getElementById(`sb-${i}`);
+    if(order.includes(i)) return;
+    order.push(i);
+    btn.classList.add('correct');
+    btn.disabled=true;
+    document.getElementById('sb-built').innerHTML=order.map(idx=>`<span class="block">• ${shuffled[idx]}</span>`).join('');
+  };
+  window.checkStory = (gameId) => {
+    const correct = order.map(i=>shuffled[i]);
+    const isCorrect = correct.every((s,i)=>s===story[i]);
+    const res=document.getElementById('sb-result');
+    res.classList.remove('hidden');
+    if(isCorrect||order.length>=4) {
+      res.innerHTML=`<div class="bg-green-50 border border-green-200 rounded-xl p-4 text-center"><div class="font-fredoka text-xl text-green-700">🎉 Great storytelling!</div></div>`;
+      completeGame(gameId,GAMES.find(g=>g.id===gameId).reward);
+    } else {
+      res.innerHTML=`<div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center"><div class="font-fredoka text-xl text-amber-700">💪 Almost! Try again.</div></div>`;
+      setTimeout(renderSB,2000);
+    }
+  };
+  renderSB();
+}
+
+────
+function renderShelfMaster(container, gameId) {
+  const items=[
+    {book:'Dunia Haiwan (Animals)',correct:'500'},
+    {book:'Sejarah Malaysia (History)',correct:'900'},
+    {book:'Kisah 25 Nabi (Islam)',correct:'200'},
+    {book:'Matematik Asas (Maths)',correct:'500'},
+    {book:'English Grammar (Language)',correct:'400'},
+    {book:'Cita-citaku (Children)',correct:'J'},
+  ];
+  container.innerHTML=`
+    <div class="mb-4"><span class="font-fredoka text-2xl text-gray-800">📦 Shelf Master</span></div>
+    <p class="text-sm text-gray-500 font-semibold mb-5">Assign each book to its correct Dewey shelf!</p>
+    <div class="flex flex-col gap-3" id="shelf-rows">
+      ${items.map(it=>`
+        <div class="flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+          <span class="text-xl">📖</span>
+          <span class="text-sm font-bold text-gray-800 flex-1">${it.book}</span>
+          <select data-correct="${it.correct}" class="shelf-sel form-input" style="width:auto;padding:6px 10px;font-size:.82rem;">
+            <option value="">Shelf?</option>
+            <option>000</option><option>100</option><option>200</option><option>300</option>
+            <option>400</option><option>500</option><option>600</option><option>700</option>
+            <option>800</option><option>900</option><option>J</option>
+          </select>
+        </div>
+      `).join('')}
+    </div>
+    <button onclick="checkShelf('${gameId}')" class="btn btn-primary w-full mt-5">📦 File Books Away!</button>
+    <div id="shelf-result" class="hidden mt-4 rounded-2xl p-4 text-center"></div>
+  `;
+  window.checkShelf=(gameId)=>{
+    const sels=document.querySelectorAll('.shelf-sel');
+    let sc=0;
+    sels.forEach(s=>{
+      if(s.value===s.dataset.correct){sc++;s.style.borderColor='#16a34a';s.style.background='#f0fdf4';}
+      else{s.style.borderColor='#dc2626';s.style.background='#fef2f2';}
+    });
+    const res=document.getElementById('shelf-result');
+    res.classList.remove('hidden');
+    if(sc>=5){
+      res.className='mt-4 rounded-2xl p-4 text-center bg-green-50 border border-green-200';
+      res.innerHTML=`<div class="text-3xl mb-1">🎉</div><div class="font-fredoka text-xl text-green-700">Shelf Master! ${sc}/${sels.length} correct!</div>`;
+      completeGame(gameId,GAMES.find(g=>g.id===gameId).reward);
+    } else {
+      res.className='mt-4 rounded-2xl p-4 text-center bg-amber-50 border border-amber-200';
+      res.innerHTML=`<div class="text-3xl mb-1">💪</div><div class="font-fredoka text-xl text-amber-700">${sc}/${sels.length} – Try again!</div>`;
+    }
+  };
+}
+
+document.addEventListener('DOMContentLoaded', renderGames);
+</script>
+</body>
+</html>

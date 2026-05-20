@@ -1,0 +1,388 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 3 – Library Catalog | Active Library User</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body>
+
+
+<nav class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-indigo-600">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center text-xl shadow">📚</div>
+        <div>
+          <div class="font-fredoka text-blue-700 leading-tight text-sm">Perpustakaan Awam Johor</div>
+          <div class="text-xs text-gray-500 font-semibold">Cawangan Taman Universiti</div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="register.html" class="nav-link">📝 Daftar</a>
+        <a href="book-donation.html" class="nav-link">♻️ Derma Buku</a>
+        <a href="catalog.html" class="nav-link">🔍 Katalog</a>
+        <a href="leaderboard.html" class="nav-link">🏆 Papan Mata</a>
+        <a href="games.html" class="nav-link">🎮 Permainan</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="leaderboard.html" class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5 hover:bg-amber-100 transition">
+          <span>⭐</span><span class="font-bold text-amber-700 text-sm nav-points">0</span><span class="text-xs text-amber-600 hidden sm:inline font-semibold">pts</span>
+        </a>
+        <button onclick="LibraryApp.toggleLang()" class="lang-btn text-xs font-black border-2 border-gray-200 rounded-xl px-2.5 py-1.5 hover:bg-gray-50 transition text-gray-600 flex-shrink-0">🇲🇾 BM</button>
+        <span id="nav-greet" class="hidden sm:block text-sm font-bold text-gray-600"></span>
+        <button id="mob-btn" class="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition">
+          <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mob-menu" class="hidden lg:hidden pb-3 border-t border-gray-100 pt-2">
+      <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+      <a href="register.html" class="mobile-nav-link">📝 Daftar</a>
+      <a href="book-donation.html" class="mobile-nav-link">♻️ Derma Buku</a>
+      <a href="catalog.html" class="mobile-nav-link">🔍 Katalog</a>
+      <a href="leaderboard.html" class="mobile-nav-link">🏆 Papan Mata</a>
+      <a href="games.html" class="mobile-nav-link">🎮 Permainan</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="page-header" style="background:linear-gradient(135deg,#4338ca,#6366f1,#818cf8);">
+  <div class="relative z-10 max-w-3xl mx-auto text-center text-white">
+    <span class="inline-block bg-white/20 border border-white/30 text-xs font-black px-3 py-1 rounded-full mb-4 backdrop-blur-sm uppercase tracking-widest" data-en="Module 3 – Civic Skill" data-ms="Modul 3 – Kemahiran Sivik">Module 3 – Civic Skill</span>
+    <div class="text-5xl mb-3">🗂️</div>
+    <h1 class="text-4xl font-fredoka mb-2" data-en="Library Catalog" data-ms="Katalog Perpustakaan">Library Catalog</h1>
+    <p class="text-white/80 font-semibold text-sm max-w-lg mx-auto">Search, filter and sort our collection. Learn the Dewey Decimal System and become a true junior librarian!</p>
+  </div>
+</div>
+
+
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+  <!-- Search bar -->
+  <div class="card p-4 flex gap-3 mb-6">
+    <span class="text-2xl flex-shrink-0 mt-1">🔍</span>
+    <input type="text" id="search-input" class="form-input flex-1" placeholder="Search by title, author, or keyword..." oninput="filterBooks()" />
+    <button onclick="filterBooks()" class="btn btn-primary btn-sm flex-shrink-0">Search</button>
+  </div>
+
+  <!-- Controls row -->
+  <div class="flex flex-wrap gap-3 mb-6 items-center justify-between">
+    <!-- Category pills -->
+    <div class="flex flex-wrap gap-2" id="cat-filters">
+      <button onclick="setCat('')" class="cat-pill active" data-cat="">All</button>
+      <button onclick="setCat('000')" class="cat-pill" data-cat="000">000 General</button>
+      <button onclick="setCat('100')" class="cat-pill" data-cat="100">100 Philosophy</button>
+      <button onclick="setCat('200')" class="cat-pill" data-cat="200">200 Religion</button>
+      <button onclick="setCat('300')" class="cat-pill" data-cat="300">300 Social</button>
+      <button onclick="setCat('400')" class="cat-pill" data-cat="400">400 Language</button>
+      <button onclick="setCat('500')" class="cat-pill" data-cat="500">500 Science</button>
+      <button onclick="setCat('600')" class="cat-pill" data-cat="600">600 Technology</button>
+      <button onclick="setCat('700')" class="cat-pill" data-cat="700">700 Arts</button>
+      <button onclick="setCat('800')" class="cat-pill" data-cat="800">800 Literature</button>
+      <button onclick="setCat('900')" class="cat-pill" data-cat="900">900 History</button>
+      <button onclick="setCat('J')" class="cat-pill" data-cat="J">J Children</button>
+    </div>
+
+    <!-- Sort -->
+    <div class="flex items-center gap-2">
+      <span class="text-sm font-bold text-gray-500">Sort:</span>
+      <select id="sort-select" class="form-input" style="width:auto;padding:8px 12px;" onchange="filterBooks()">
+        <option value="title">Title A–Z</option>
+        <option value="author">Author</option>
+        <option value="dewey">Dewey Number</option>
+        <option value="avail">Available First</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Results count -->
+  <div class="flex items-center justify-between mb-4">
+    <span class="text-sm font-bold text-gray-500" id="result-count">Showing all books</span>
+    <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">+20 pts for completing a Sort Activity!</span>
+  </div>
+
+  <!-- Book grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="book-grid">
+    <!-- Rendered by JS -->
+  </div>
+
+  <div id="empty-state" class="hidden text-center py-16">
+    <div class="text-6xl mb-4">🔍</div>
+    <div class="font-fredoka text-2xl text-gray-400 mb-2">No books found</div>
+    <div class="text-sm text-gray-400 font-semibold">Try a different search term or category</div>
+  </div>
+
+</div>
+
+
+<div style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);" class="py-12 px-6 mt-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-8">
+      <span class="bg-purple-100 text-purple-700 text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest" data-en="Interactive Activity" data-ms="Aktiviti Interaktif">Interactive Activity</span>
+      <h2 class="text-3xl font-fredoka text-gray-800 mt-3" data-en="📚 Sort the Books! (Earn +20 pts)" data-ms="📚 Susun Buku! (Kumpul +20 mata)">📚 Sort the Books! (Earn +20 pts)</h2>
+      <p class="text-gray-500 font-semibold mt-2 text-sm">Drag each book to its correct Dewey Decimal section. Learn how libraries organise knowledge!</p>
+    </div>
+
+    <!-- Dewey legend -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+      <div class="card p-3 text-center border-t-4 border-purple-400">
+        <div class="font-fredoka text-purple-600 text-lg">000–099</div>
+        <div class="text-xs font-bold text-gray-600">General Knowledge &amp; Computer Science</div>
+      </div>
+      <div class="card p-3 text-center border-t-4 border-blue-400">
+        <div class="font-fredoka text-blue-600 text-lg">200–299</div>
+        <div class="text-xs font-bold text-gray-600">Religion &amp; Spirituality</div>
+      </div>
+      <div class="card p-3 text-center border-t-4 border-green-400">
+        <div class="font-fredoka text-green-600 text-lg">500–599</div>
+        <div class="text-xs font-bold text-gray-600">Natural Sciences &amp; Maths</div>
+      </div>
+      <div class="card p-3 text-center border-t-4 border-orange-400">
+        <div class="font-fredoka text-orange-600 text-lg">J (Junior)</div>
+        <div class="text-xs font-bold text-gray-600">Children's Books</div>
+      </div>
+    </div>
+
+    <!-- Sort Activity -->
+    <div class="card p-6">
+      <div class="mb-4 flex items-center gap-3">
+        <span class="text-2xl">🎯</span>
+        <div>
+          <div class="font-bold text-gray-800">Sorting Challenge</div>
+          <div class="text-sm text-gray-500 font-semibold">Match each book to its Dewey Decimal class. Get 4/5 correct to earn your points!</div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3" id="sort-activity">
+        <!-- Rendered by JS -->
+      </div>
+      <button onclick="checkSort()" class="btn btn-purple mt-5 w-full" id="check-sort-btn" data-en="✅ Check My Answers &amp; Earn 20 Points" data-ms="✅ Semak Jawapan &amp; Kumpul 20 Mata">✅ Check My Answers &amp; Earn 20 Points</button>
+      <div id="sort-result" class="hidden mt-4 rounded-2xl p-4 text-center"></div>
+    </div>
+  </div>
+</div>
+
+
+<div id="book-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="closeModal(event)">
+  <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl" onclick="event.stopPropagation()">
+    <div id="modal-content"></div>
+    <button onclick="document.getElementById('book-modal').classList.add('hidden')" class="btn btn-primary w-full mt-4">Close</button>
+  </div>
+</div>
+
+
+<footer style="background:#0f172a;" class="text-white mt-4">
+  <div class="max-w-6xl mx-auto px-6 py-8 text-center">
+    <p class="text-sm text-gray-400 font-semibold">© 2025 Perpustakaan Awam Johor – Active Library User Programme</p>
+  </div>
+</footer>
+
+<style>
+  .cat-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid #e2e8f0;
+    color: #64748b;
+    background: #fff;
+  }
+  .cat-pill:hover { border-color: #6366f1; color: #4338ca; }
+  .cat-pill.active { background: #6366f1; color: #fff; border-color: #6366f1; }
+
+  .sort-row select { padding: 6px 10px; border-radius: 10px; border: 2px solid #e2e8f0; font-weight: 700; font-size: 0.82rem; font-family: 'Nunito', sans-serif; outline: none; }
+  .sort-row select:focus { border-color: #6366f1; }
+  .sort-row select.correct { border-color: #16a34a; background: #f0fdf4; }
+  .sort-row select.wrong { border-color: #dc2626; background: #fef2f2; }
+</style>
+
+<script src="js/app.js"></script>
+<script>
+
+const BOOKS = [
+  { id:1, title:'Sains Asas', author:'Pn. Rokiah', dewey:'500', cat:'500', icon:'🔬', avail:true,  desc:'Introduction to basic science concepts for primary school children.' },
+  { id:2, title:'Kisah 25 Nabi', author:'Ust. Fadzillah', dewey:'297', cat:'200', icon:'📿', avail:true,  desc:'Stories of the 25 Prophets narrated for children in simple Malay.' },
+  { id:3, title:'Matematik Tahun 4', author:'DBP', dewey:'510', cat:'500', icon:'📐', avail:false, desc:'Official mathematics textbook for Year 4 students.' },
+  { id:4, title:'Komputer Saya', author:'Azlan Hashim', dewey:'004', cat:'000', icon:'💻', avail:true,  desc:'Fun introduction to computers and the internet for young learners.' },
+  { id:5, title:'Sejarah Malaysia', author:'Pn. Salwani', dewey:'959', cat:'900', icon:'🏛️', avail:true,  desc:'Illustrated history of Malaysia from ancient kingdoms to independence.' },
+  { id:6, title:'Cerita Rakyat Melayu', author:'Various', dewey:'J398', cat:'J', icon:'🎎', avail:true,  desc:'Classic Malay folk tales including Bawang Merah Bawang Putih and more.' },
+  { id:7, title:'English Grammar Made Easy', author:'R. Murphy', dewey:'425', cat:'400', icon:'🔤', avail:false, desc:'Clear and friendly guide to English grammar for primary school learners.' },
+  { id:8, title:'Amalan Baik Setiap Hari', author:'Ust. Saiful', dewey:'297', cat:'200', icon:'✨', avail:true,  desc:'Islamic daily practices and values for Muslim children.' },
+  { id:9, title:'My Body & Me', author:'Dr. Lim', dewey:'612', cat:'600', icon:'🫀', avail:true,  desc:'Learn about the human body in a fun, illustrated format.' },
+  { id:10, title:'Seni Lukis untuk Kanak-kanak', author:'Hashimah M.', dewey:'741', cat:'700', icon:'🎨', avail:true,  desc:'Step-by-step drawing guide with easy techniques for all skill levels.' },
+  { id:11, title:'Hikayat Hang Tuah', author:'Adapted', dewey:'J', cat:'J', icon:'⚔️', avail:false, desc:'The legendary tale of Hang Tuah, Malaysia\'s famous Malay warrior hero.' },
+  { id:12, title:'Puisi dan Pantun', author:'Allahyarham A. Samad Said', dewey:'899', cat:'800', icon:'📜', avail:true,  desc:'A collection of classical Malay poetry and pantun for young readers.' },
+  { id:13, title:'Dunia Haiwan', author:'National Geographic Kids', dewey:'590', cat:'500', icon:'🦁', avail:true,  desc:'Beautiful photographs and facts about animals from around the world.' },
+  { id:14, title:'Ekonomi Asas', author:'Pn. Rohani', dewey:'330', cat:'300', icon:'📊', avail:false, desc:'Basic economics concepts explained simply for secondary school students.' },
+  { id:15, title:'Jom Masak!', author:'Chef Zubaidah', dewey:'641', cat:'600', icon:'🍳', avail:true,  desc:'Easy Malaysian recipes that children can cook with parental guidance.' },
+];
+
+
+const SORT_QUESTIONS = [
+  { book: 'Sains Asas (Science textbook)', correct: '500', options: ['000','200','500','J'] },
+  { book: 'Kisah 25 Nabi (Prophet stories)', correct: '200', options: ['100','200','900','J'] },
+  { book: 'Sejarah Malaysia (History)', correct: '900', options: ['300','800','900','000'] },
+  { book: 'Cerita Rakyat Melayu (Folk tales)', correct: 'J', options: ['800','J','400','200'] },
+  { book: 'Komputer Saya (Computer book)', correct: '000', options: ['000','600','300','500'] },
+];
+
+let activeCat = '';
+let sortCompleted = false;
+
+────
+function setCat(cat) {
+  activeCat = cat;
+  document.querySelectorAll('.cat-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.cat === cat);
+  });
+  filterBooks();
+}
+
+────
+function filterBooks() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const sort = document.getElementById('sort-select').value;
+  let books = BOOKS.filter(b => {
+    const matchCat = !activeCat || b.cat === activeCat;
+    const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.dewey.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  // Sort
+  books.sort((a, b) => {
+    if (sort === 'title') return a.title.localeCompare(b.title);
+    if (sort === 'author') return a.author.localeCompare(b.author);
+    if (sort === 'dewey') return a.dewey.localeCompare(b.dewey);
+    if (sort === 'avail') return (b.avail ? 1 : 0) - (a.avail ? 1 : 0);
+    return 0;
+  });
+
+  const grid = document.getElementById('book-grid');
+  const empty = document.getElementById('empty-state');
+  document.getElementById('result-count').textContent = `Showing ${books.length} of ${BOOKS.length} books`;
+
+  if (!books.length) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+
+  const catColors = { '000':'bg-purple-100 text-purple-700','100':'bg-pink-100 text-pink-700','200':'bg-green-100 text-green-700','300':'bg-yellow-100 text-yellow-700','400':'bg-orange-100 text-orange-700','500':'bg-blue-100 text-blue-700','600':'bg-teal-100 text-teal-700','700':'bg-rose-100 text-rose-700','800':'bg-indigo-100 text-indigo-700','900':'bg-amber-100 text-amber-700','J':'bg-lime-100 text-lime-700' };
+
+  grid.innerHTML = books.map(b => `
+    <div class="card p-4 flex flex-col gap-3 cursor-pointer hover:shadow-xl transition" onclick="showBook(${b.id})">
+      <div class="flex items-start gap-3">
+        <div class="book-cover w-14 h-20 text-3xl flex-shrink-0" style="background:${['#eff6ff','#f0fdf4','#fff7ed','#fdf4ff','#fefce8'][b.id%5]};">${b.icon}</div>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold text-gray-800 text-sm leading-tight">${b.title}</div>
+          <div class="text-xs text-gray-400 font-semibold mt-0.5">${b.author}</div>
+          <div class="flex flex-wrap gap-1 mt-2">
+            <span class="dewey-badge bg-gray-100 text-gray-600">Dewey ${b.dewey}</span>
+            <span class="dewey-badge ${catColors[b.cat] || 'bg-gray-100 text-gray-600'}">${b.cat}</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between mt-auto">
+        <span class="text-xs font-black ${b.avail ? 'text-green-600 bg-green-50' : 'text-red-500 bg-red-50'} px-2 py-0.5 rounded-full">
+          ${b.avail ? '✅ Available' : '❌ On Loan'}
+        </span>
+        <span class="text-xs text-indigo-500 font-bold">View Details →</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showBook(id) {
+  const b = BOOKS.find(x => x.id === id);
+  if (!b) return;
+  document.getElementById('modal-content').innerHTML = `
+    <div class="text-center mb-4">
+      <div class="text-6xl mb-3">${b.icon}</div>
+      <h3 class="font-fredoka text-2xl text-gray-800">${b.title}</h3>
+      <p class="text-sm text-gray-500 font-semibold mt-1">by ${b.author}</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <div class="bg-gray-50 rounded-xl p-3 text-center">
+        <div class="text-xs font-black text-gray-400 uppercase">Dewey Number</div>
+        <div class="font-fredoka text-xl text-indigo-600">${b.dewey}</div>
+      </div>
+      <div class="bg-gray-50 rounded-xl p-3 text-center">
+        <div class="text-xs font-black text-gray-400 uppercase">Status</div>
+        <div class="font-fredoka text-xl ${b.avail ? 'text-green-600' : 'text-red-500'}">${b.avail ? 'Available' : 'On Loan'}</div>
+      </div>
+    </div>
+    <p class="text-sm text-gray-600 font-semibold leading-relaxed">${b.desc}</p>
+    ${b.avail ? `<button class="btn btn-green w-full mt-4" onclick="borrowBook(${b.id})">📚 Borrow This Book</button>` : '<div class="mt-4 bg-red-50 border border-red-200 rounded-xl p-3 text-center text-sm text-red-600 font-bold">Currently on loan – check back soon!</div>'}
+  `;
+  document.getElementById('book-modal').classList.remove('hidden');
+}
+
+function borrowBook(id) {
+  const b = BOOKS.find(x => x.id === id);
+  LibraryApp.addPoints(5, `Borrowed: "${b.title}"`);
+  LibraryApp.logActivity({ type: 'borrow', book: b.title });
+  document.getElementById('book-modal').classList.add('hidden');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('book-modal'))
+    document.getElementById('book-modal').classList.add('hidden');
+}
+
+
+function renderSortActivity() {
+  const container = document.getElementById('sort-activity');
+  container.innerHTML = SORT_QUESTIONS.map((q, i) => `
+    <div class="sort-row flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+      <span class="text-2xl flex-shrink-0">📖</span>
+      <span class="text-sm font-bold text-gray-700 flex-1">${q.book}</span>
+      <select data-idx="${i}" data-correct="${q.correct}" class="sort-ans">
+        <option value="">-- Pick --</option>
+        ${q.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+      </select>
+    </div>
+  `).join('');
+}
+
+function checkSort() {
+  if (sortCompleted) { alert('You\'ve already completed this activity! Keep exploring the catalog.'); return; }
+  const selects = document.querySelectorAll('.sort-ans');
+  let correct = 0;
+  selects.forEach(s => {
+    const isCorrect = s.value === s.dataset.correct;
+    if (isCorrect) { correct++; s.classList.add('correct'); s.classList.remove('wrong'); }
+    else { s.classList.add('wrong'); s.classList.remove('correct'); }
+  });
+
+  const result = document.getElementById('sort-result');
+  result.classList.remove('hidden');
+  if (correct >= 4) {
+    result.className = 'mt-4 rounded-2xl p-4 text-center bg-green-50 border border-green-200';
+    result.innerHTML = `<div class="text-3xl mb-1">🎉</div><div class="font-fredoka text-xl text-green-700">Excellent! ${correct}/5 Correct!</div><div class="text-sm text-green-600 font-semibold mt-1">You earned +20 points for mastering the Dewey Decimal System!</div>`;
+    LibraryApp.addPoints(20, 'Completed Book Sorting Activity');
+    LibraryApp.addBadge({ id: 'catalog_master', name: 'Catalog Master', icon: '🗂️', color: 'purple', desc: 'Organised books using Dewey Decimal' });
+    LibraryApp.logActivity({ type: 'challenge', name: 'Sort Activity' });
+    sortCompleted = true;
+    document.getElementById('check-sort-btn').textContent = '✅ Activity Complete!';
+    document.getElementById('check-sort-btn').disabled = true;
+    document.getElementById('check-sort-btn').style.opacity = '0.6';
+  } else {
+    result.className = 'mt-4 rounded-2xl p-4 text-center bg-amber-50 border border-amber-200';
+    result.innerHTML = `<div class="text-3xl mb-1">💪</div><div class="font-fredoka text-xl text-amber-700">Keep trying! ${correct}/5 Correct</div><div class="text-sm text-amber-600 font-semibold mt-1">You need at least 4 correct. Review the hints above and try again!</div>`;
+  }
+}
+
+────
+document.addEventListener('DOMContentLoaded', () => {
+  filterBooks();
+  renderSortActivity();
+});
+</script>
+</body>
+</html>
